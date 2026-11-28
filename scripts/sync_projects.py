@@ -13,6 +13,14 @@ import urllib.request
 GITHUB_USERNAME = "Mrthomaslef"
 
 KNOWN_METADATA = {
+    "cockpit-cochin": {
+        "title": "Cockpit Cochin — Bureau Radio B",
+        "subtitle": "Tableau de bord du bureau : mes vacations matin/après-midi, garde (senior + interne), staffs / cours / Cas du mardi / réunions, planning des internes de la semaine et accès direct aux outils · flux pour le compagnon ESP32 · aucune donnée patient",
+        "category": "medical-imaging",
+        "emoji": "🎛️",
+        "prodUrl": "https://mrthomaslef.github.io/cockpit-cochin/",
+        "logoUrl": "assets/cockpit-cochin-icon.svg?v=1",
+    },
     "materiel-bloc": {
         "title": "Matériel Bloc RI — Abaques Cryo · RF · ECT",
         "subtitle": "Abaques de tous les constructeurs (Boston Scientific, Siemens, IceCure, Medtronic Cool-tip & OsteoCool, LeVeen, RITA, Celon, STAR…) à l'échelle avec sources · planificateur sonde/marge · ECT : minuteur bléomycine 8–40 min, dose, tension VGD · matériel de la semaine suivante (Agenda RI anonymisé, stock & commande)",
