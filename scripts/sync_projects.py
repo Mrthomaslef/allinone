@@ -282,7 +282,7 @@ KNOWN_METADATA = {
     },
     "msk-tcg": {
         "title": "MSK TCG — Cochin",
-        "subtitle": "Boosters d’imagerie MSK : 428 cartes (Cotten + cas Cochin), éditeur intégré",
+        "subtitle": "Un booster = un livre (Cotten, Nicolas Sans, Blum, Drapé-Guérini, Traumato) : 675 cartes, éditeur intégré",
         "category": "medical-imaging",
         "emoji": "🃏",
         "logoUrl": "https://mrthomaslef.github.io/msk-tcg/assets/icon.svg",
