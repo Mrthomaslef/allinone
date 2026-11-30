@@ -31,7 +31,7 @@ KNOWN_METADATA = {
     },
     "tradingvue": {
         "title": "TradingVue — Mes favoris & graphiques bourse",
-        "subtitle": "Mini TradingView : mes listes de favoris (sections, tri, import .txt TradingView) avec cotations en direct toutes les 10 s, graphiques TradingView (bougies, indicateurs, dessins), 1/2/4 graphiques, fiche symbole jour & 52 semaines · thème sombre/clair",
+        "subtitle": "Mes 12 listes TradingView (246 symboles : Bourse euro/us, chine, Crypto eur/mkt/usd, Vs btc/eth/bnb…) · interface verticale façon app TradingView (onglets, logos, prix live toutes les 10 s) · graphiques TradingView plein écran · ratios & formules calculés · Explorer hausses/baisses",
         "category": "daily-tools",
         "emoji": "📈",
         "prodUrl": "https://mrthomaslef.github.io/tradingvue/",
