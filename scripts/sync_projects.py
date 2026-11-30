@@ -29,6 +29,14 @@ KNOWN_METADATA = {
         "prodUrl": "https://mrthomaslef.github.io/materiel-bloc/",
         "logoUrl": "assets/materiel-bloc-icon.svg?v=1",
     },
+    "tradingvue": {
+        "title": "TradingVue — Mes favoris & graphiques bourse",
+        "subtitle": "Mini TradingView : mes listes de favoris (sections, tri, import .txt TradingView) avec cotations en direct toutes les 10 s, graphiques TradingView (bougies, indicateurs, dessins), 1/2/4 graphiques, fiche symbole jour & 52 semaines · thème sombre/clair",
+        "category": "daily-tools",
+        "emoji": "📈",
+        "prodUrl": "https://mrthomaslef.github.io/tradingvue/",
+        "logoUrl": "assets/tradingvue-icon.svg?v=1",
+    },
     "bestrepo": {
         "title": "BestRepo — Meilleurs dépôts GitHub",
         "subtitle": "122 dépôts GitHub les plus étoilés classés en 12 centres d'intérêt (IA locale, DICOM, Second Brain, PWA, auto-hébergement, jeux…) · À quoi ça sert, comment t'en servir & commande à copier",
