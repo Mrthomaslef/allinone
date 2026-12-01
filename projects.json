@@ -211,7 +211,7 @@
   {
     "id": "tradingvue",
     "title": "TradingVue — Mes favoris & graphiques bourse",
-    "subtitle": "Mes 12 listes TradingView (246 symboles : Bourse euro/us, chine, Crypto eur/mkt/usd, Vs btc/eth/bnb…) · interface verticale façon app TradingView (onglets, logos, prix live toutes les 10 s) · graphiques TradingView plein écran · ratios & formules calculés · Explorer hausses/baisses",
+    "subtitle": "Mes 12 listes TradingView (246 symboles : Bourse euro/us, chine, Crypto eur/mkt/usd, Vs btc/eth/bnb…) · interface verticale façon app TradingView (onglets, logos, prix live toutes les 10 s) · graphiques plein écran avec EMA 9/21, croisements ▲▼ & Hull Suite 55 · ratios & formules calculés · Explorer hausses/baisses",
     "category": "daily-tools",
     "emoji": "📈",
     "logoUrl": "assets/tradingvue-icon.svg?v=1",
