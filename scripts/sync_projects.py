@@ -828,18 +828,18 @@ def main():
             },
         )
 
-    if not any(item["id"].lower() == "webinaire-stacoffe" for item in output):
+    if not any(item["id"].lower() == "webinaires" for item in output):
         output.insert(
             0,
             {
-                "id": "webinaire-stacoffe",
-                "title": "Webinaire Stacoffe — SpineJack & douleurs du rachis",
-                "subtitle": "Webinaire Stryker 02/12/2026 (Dr N. Stacoffe, HCL Lyon Sud) · vidéo complète · 10 points forts · équilibre sagittal, indications AO, technique SpineJack pas à pas, trucs et astuces, fake news cimentoplastie, consultation à 1 mois, BVNA, RF facettaire",
+                "id": "webinaires",
+                "title": "Webinaires & Formations RI",
+                "subtitle": "Tous les webinaires dans une seule app : vidéo YouTube, points forts et résumés reliés au bon moment de la vidéo · SpineJack (Stacoffe, Stryker 02/12/2026) · Cryoablation du Morton (Boston Scientific 24/09/2026) · Masterclass OsteoCool · Journée SIMS RI 2025",
                 "category": "medical-imaging",
-                "emoji": "🦴",
-                "logoUrl": "webinaire-stacoffe/assets/icon.svg?v=1",
-                "prodUrl": "https://mrthomaslef.github.io/allinone/webinaire-stacoffe/",
-                "githubUrl": f"https://github.com/{GITHUB_USERNAME}/allinone/tree/main/webinaire-stacoffe",
+                "emoji": "🎙️",
+                "logoUrl": "webinaires/assets/icon.svg?v=1",
+                "prodUrl": "https://mrthomaslef.github.io/allinone/webinaires/",
+                "githubUrl": f"https://github.com/{GITHUB_USERNAME}/allinone/tree/main/webinaires",
                 "pushedAt": output[0]["pushedAt"] if output else None,
             },
         )

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Webinaires">
+<meta name="robots" content="noindex">
+<title>Webinaires &amp; Formations — Radiologie interventionnelle</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--line:#e3e8f0;--tx:#1b2330;--mut:#667085;--acc:#1d4ed8;--accs:#e8efff;--ok:#15803d;--oks:#e7f7ec;--warn:#b45309;--red:#b91c1c;--reds:#fdecec}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--line:#262d38;--tx:#e8ecf2;--mut:#98a2b3;--acc:#7aa2ff;--accs:#17213a;--ok:#4ade80;--oks:#10261a;--warn:#fbbf24;--red:#f87171;--reds:#2b1414}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);-webkit-text-size-adjust:100%}
+body{font:16.5px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;overflow-x:hidden;padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+@media (hover:none) and (pointer:coarse){html,body{overscroll-behavior-y:contain}}
+a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(135deg,var(--hc,#1e3a8a),#0f172a 72%);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 0 22px}
+.hero .eb{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#bfdbfe}
+.hero h1{margin:6px 0 4px;font-size:1.55rem;line-height:1.2;letter-spacing:-.015em}
+.hero p{margin:0;color:#cbd5e1;font-size:.94rem}
+.back{display:inline-flex;align-items:center;gap:6px;color:#e2e8f0;text-decoration:none;font-weight:600;font-size:.92rem;margin-bottom:10px;background:rgba(255,255,255,.12);padding:6px 12px 6px 9px;border-radius:99px}
+.search{margin:16px 0 6px;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:16px}
+.list{display:grid;gap:12px;margin-top:12px}
+.wcard{display:flex;gap:14px;align-items:stretch;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.wcard .bar{width:6px;flex:none}
+.wcard .bd{padding:14px 14px 14px 4px;min-width:0;flex:1}
+.wcard h3{margin:2px 0 2px;font-size:1.06rem;line-height:1.3}
+.wcard p{margin:0;color:var(--mut);font-size:.9rem}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:.74rem;padding:3px 9px;border-radius:99px;background:var(--accs);color:var(--acc);font-weight:600}
+.tag.g{background:var(--line);color:var(--mut)}
+.wcard .go{align-self:center;padding-right:14px;color:var(--mut);font-size:1.3rem}
+.year{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700;margin:22px 0 -2px}
+/* Détail */
+.player{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 10px 30px rgba(15,23,42,.25);margin-top:16px}
+.player iframe,.player>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:700px){.player.sticky{position:sticky;top:env(safe-area-inset-top);z-index:6;border-radius:0;margin:0 -16px;width:calc(100% + 32px)}}
+.vmeta{font-size:.82rem;color:var(--mut);margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.vmeta a{color:var(--acc);text-decoration:none;font-weight:600}
+.tabs{display:flex;gap:6px;margin:18px 0 4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:99px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+h2{font-size:1.12rem;margin:22px 0 10px}
+.note{background:var(--accs);border-radius:14px;padding:12px 14px;font-size:.9rem;margin-top:14px}
+.pts{display:grid;gap:10px}
+@media (min-width:720px){.pts{grid-template-columns:1fr 1fr}}
+.pt{text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;display:block}
+.pt:active{transform:scale(.99)}
+.pt .hd{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.pt b.tt{font-size:.97rem}
+.pt span.tx{font-size:.92rem;color:var(--tx)}
+.chip,.ts{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:.76rem;font-weight:700;color:#fff;background:#ef4444;border:0;border-radius:99px;padding:2px 9px 2px 7px;cursor:pointer;white-space:nowrap;vertical-align:1px;font-variant-numeric:tabular-nums}
+.chip::before,.ts::before{content:"▶";font-size:.6rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary .st{flex:1}
+summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s;flex:none}
+details[open] summary::after{transform:rotate(225deg)}
+details .in{padding:0 16px 14px}
+ul{padding-left:20px;margin:8px 0}li{margin:5px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:9px 0 9px 38px;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-size:.8rem;font-weight:700;display:grid;place-items:center}
+.box{border-radius:12px;padding:11px 13px;margin:10px 0;font-size:.92rem}
+.box.tip{background:var(--oks)}.box.tip>b:first-child{color:var(--ok)}
+.box.red{background:var(--reds)}.box.red>b:first-child{color:var(--red)}
+.kv{display:grid;gap:8px;margin:8px 0}
+.kv div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kv dt{font-weight:700;font-size:.9rem}.kv dd{margin:2px 0 0;font-size:.92rem}
+.myth{border-left:3px solid var(--red);padding:6px 0 6px 12px;margin:10px 0}
+.myth i{color:var(--red);font-style:normal;font-weight:650}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.sz{flex:1 1 80px;border-radius:12px;padding:9px;text-align:center;font-weight:700;color:#fff}
+.sz small{display:block;font-weight:500;opacity:.9}
+.mut{color:var(--mut);font-size:.9rem}
+.unc{color:var(--warn);font-weight:700}
+.chap{list-style:none;padding:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.chap li{margin:0;border-top:1px solid var(--line)}
+.chap li:first-child{border-top:0}
+.chap button{width:100%;text-align:left;display:flex;gap:12px;align-items:baseline;padding:11px 14px;border:0;background:none;color:var(--tx);font:inherit;font-size:.93rem;cursor:pointer}
+.chap button span{flex:none;width:58px;color:#ef4444;font-weight:700;font-variant-numeric:tabular-nums}
+.chap button.cur{background:var(--accs)}
+.hide{display:none!important}
+footer{color:var(--mut);font-size:.8rem;text-align:center;margin-top:28px}
+#ptr{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.15);display:grid;place-items:center;color:var(--acc);opacity:0;z-index:9;pointer-events:none}
+#ptr.spin svg{animation:r .8s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="ptr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></div>
+<div id="app"></div>
+<script src="data/webinaires.js?v=2"></script>
+<script>
+const D = window.WEBINAIRES_DATA || [];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sec = t => String(t).split(':').map(Number).reduce((a, b) => a * 60 + b, 0);
+const fmtT = t => { const x = sec(t), h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60), s2 = x % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s2).padStart(2, '0'); };
+const fmtDate = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'});
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+// ---------- Liste ----------
+function renderList(q = '') {
+  document.title = 'Webinaires & Formations — Radiologie interventionnelle';
+  const items = [...D].sort((a, b) => b.date.localeCompare(a.date))
+    .filter(w => !q || norm([w.title, w.subtitle, w.speakers, w.organizer, w.theme].join(' ')).includes(norm(q)));
+  let html = '', y = '';
+  for (const w of items) {
+    const yr = w.date.slice(0, 4);
+    if (yr !== y) { html += `<div class="year">${yr}</div>`; y = yr; }
+    const href = w.kind === 'link' ? w.url : '#' + w.id;
+    html += `<a class="wcard" href="${esc(href)}"${w.kind === 'link' && /^https?:/.test(w.url) ? ' target="_blank" rel="noopener"' : ''}>
+      <span class="bar" style="background:${esc(w.color)}"></span>
+      <span class="bd"><span class="mut">${fmtDate(w.date)} · ${esc(w.organizer)}</span>
+        <h3>${esc(w.title)}</h3><p>${esc(w.subtitle)}</p>
+        <span class="meta"><span class="tag">${esc(w.theme)}</span>${w.kind === 'video' ? `<span class="tag g">▶︎ ${esc(w.duration)} · ${w.points.length} points forts</span>` : `<span class="tag g">Fiche résumé ↗</span>`}</span>
+      </span><span class="go">›</span></a>`;
+  }
+  $('#list').innerHTML = html || '<p class="mut">Aucun webinaire ne correspond.</p>';
+}
+function showHome() {
+  $('#app').innerHTML = `
+  <header class="hero"><div class="wrap">
+    <div class="eb">🎙️ Radiologie B · Cochin</div>
+    <h1>Webinaires &amp; Formations</h1>
+    <p>Vidéos, points forts et résumés — chaque point ouvre la vidéo au bon moment.</p>
+  </div></header>
+  <main class="wrap">
+    <input id="q" class="search" type="search" placeholder="Rechercher (SpineJack, Morton, RF…)" autocomplete="off">
+    <div id="list" class="list"></div>
+    <footer>Dr Thomas Lefevre · Radiologie B, Hôpital Cochin</footer>
+  </main>`;
+  $('#q').addEventListener('input', e => renderList(e.target.value.trim()));
+  renderList();
+  scrollTo(0, 0);
+}
+
+// ---------- Détail + lecteur YouTube ----------
+let player = null, ytReady = false, pending = null, cur = null;
+window.onYouTubeIframeAPIReady = () => { ytReady = true; if (cur) mountPlayer(cur); };
+function loadYT() { if (document.getElementById('ytapi')) return; const s = document.createElement('script'); s.id = 'ytapi'; s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); }
+function mountPlayer(w) {
+  if (!ytReady || !document.getElementById('yt')) return;
+  player = new YT.Player('yt', { videoId: w.youtubeId, host: 'https://www.youtube-nocookie.com',
+    playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+    events: { onReady: () => { if (pending != null) { seek(pending); pending = null; } } } });
+}
+function seek(t) {
+  const s = sec(t);
+  const box = $('.player'); box && box.classList.add('sticky');
+  if (player && player.seekTo) { player.seekTo(s, true); player.playVideo(); }
+  else pending = t;
+  if (box && box.getBoundingClientRect().top < 0 || box && box.getBoundingClientRect().top > innerHeight * .5) box.scrollIntoView({behavior:'smooth', block:'start'});
+  document.querySelectorAll('.chap button').forEach(b => b.classList.toggle('cur', b.dataset.t === t));
+}
+function showDetail(w) {
+  cur = w; player = null;
+  document.title = w.title + ' — Webinaires';
+  const pts = w.points.map(p => `<button class="pt" data-t="${p.t}"><span class="hd"><span class="chip">${fmtT(p.t)}</span><b class="tt">${p.title}</b></span><span class="tx">${p.text}</span></button>`).join('');
+  const secs = w.sections.map(s => `<details><summary><span class="st">${s.title}</span><span class="ts" data-t="${s.t}">${fmtT(s.t)}</span></summary><div class="in">${s.html}</div></details>`).join('');
+  const chaps = w.chapters.map(([t, l]) => `<li><button data-t="${t}"><span>${fmtT(t)}</span>${esc(l)}</button></li>`).join('');
+  $('#app').innerHTML = `
+  <header class="hero" style="--hc:${esc(w.color)}"><div class="wrap">
+    <a class="back" href="#">‹ Tous les webinaires</a>
+    <div class="eb">🎙️ ${esc(w.organizer)} · ${fmtDate(w.date)}</div>
+    <h1>${esc(w.title)}</h1><p>${esc(w.speakers)}</p>
+  </div></header>
+  <main class="wrap">
+    <div class="player"><div id="yt"></div></div>
+    <div class="vmeta"><span>${esc(w.duration)} · touchez un point pour aller au bon moment</span><a href="https://youtu.be/${esc(w.youtubeId)}" target="_blank" rel="noopener">Ouvrir dans YouTube ↗</a></div>
+    ${w.note ? `<div class="note">${esc(w.note)}</div>` : ''}
+    <div class="tabs" role="tablist"><button class="on" data-tab="pts">⚡ Points forts</button><button data-tab="det">📚 Détail</button><button data-tab="chap">🕑 Chapitres</button></div>
+    <section data-p="pts"><h2>Les ${w.points.length} points forts</h2><div class="pts">${pts}</div></section>
+    <section data-p="det" class="hide"><h2>Le détail</h2>${secs}</section>
+    <section data-p="chap" class="hide"><h2>Chapitres de la vidéo</h2><ul class="chap">${chaps}</ul></section>
+    <footer>Synthèse générée depuis l'enregistrement et la transcription automatique · Dr Thomas Lefevre</footer>
+  </main>`;
+  document.querySelectorAll('.ts').forEach(b => b.textContent = fmtT(b.dataset.t));
+  loadYT(); if (ytReady) mountPlayer(w);
+  scrollTo(0, 0);
+}
+document.addEventListener('click', e => {
+  const tab = e.target.closest('.tabs button');
+  if (tab) { document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b === tab));
+    document.querySelectorAll('section[data-p]').forEach(s => s.classList.toggle('hide', s.dataset.p !== tab.dataset.tab)); return; }
+  const t = e.target.closest('[data-t]');
+  if (t) { e.preventDefault(); e.stopPropagation(); seek(t.dataset.t); }
+});
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const w = D.find(x => x.id === id && x.kind === 'video');
+  w ? showDetail(w) : showHome();
+}
+addEventListener('hashchange', route); route();
+
+// Pull-to-refresh : flèche circulaire seule
+(()=>{const p=$('#ptr'),g=p.firstElementChild;let y0=null,dy=0;
+const st=y=>{if(scrollY<=0)y0=y},mv=y=>{if(y0==null)return;dy=Math.max(0,y-y0);const k=Math.min(dy/110,1);p.style.opacity=k;g.style.transform=`rotate(${k*270}deg)`},
+end=()=>{if(y0==null)return;if(dy>110){navigator.vibrate&&navigator.vibrate(15);p.classList.add('spin');location.reload()}else{p.style.opacity=0}y0=null;dy=0};
+addEventListener('touchstart',e=>st(e.touches[0].clientY),{passive:true});addEventListener('touchmove',e=>mv(e.touches[0].clientY),{passive:true});addEventListener('touchend',end);
+addEventListener('mousedown',e=>st(e.clientY));addEventListener('mousemove',e=>e.buttons&&mv(e.clientY));addEventListener('mouseup',end)})();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>

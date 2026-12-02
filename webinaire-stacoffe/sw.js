@@ -1,9 +1,3 @@
-// Network-first, cache de secours pour lecture hors-ligne.
-const C = 'stacoffe-v1';
-const SHELL = ['./', 'index.html', 'manifest.json', 'assets/icon.svg'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))); self.skipWaiting(); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k))))); self.clients.claim(); });
-self.addEventListener('fetch', e => {
-  if (new URL(e.request.url).origin !== location.origin || e.request.method !== 'GET') return;
-  e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(C).then(c => c.put(e.request, cp)); return r; }).catch(() => caches.match(e.request)));
-});
+// Ancien service worker : se désinstalle et vide son cache (page déplacée vers ../webinaires/).
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => self.registration.unregister())));
