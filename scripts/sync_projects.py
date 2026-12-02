@@ -253,7 +253,7 @@ KNOWN_METADATA = {
     },
     "agenda-internes": {
         "title": "Espace Internes — Radio B",
-        "subtitle": "Planning, Vacances, Cas du Mardi, Biblio du Vendredi & Annuaire",
+        "subtitle": "Planning, Vacances, Cas du Mardi, Biblio du Vendredi, Annuaire & progression du semestre",
         "category": "medical-imaging",
         "emoji": "🩺",
         "logoUrl": "https://mrthomaslef.github.io/agenda-internes/icon.svg?v=8",
