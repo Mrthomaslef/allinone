@@ -33,6 +33,17 @@
     "pushedAt": "2026-12-02T15:59:17Z"
   },
   {
+    "id": "webinaire-stacoffe",
+    "title": "Webinaire Stacoffe — SpineJack & douleurs du rachis",
+    "subtitle": "Webinaire Stryker 02/12/2026 (Dr N. Stacoffe, HCL Lyon Sud) · vidéo complète · 10 points forts · équilibre sagittal, indications AO, technique SpineJack pas à pas, trucs et astuces, fake news cimentoplastie, consultation à 1 mois, BVNA, RF facettaire",
+    "category": "medical-imaging",
+    "emoji": "🦴",
+    "logoUrl": "webinaire-stacoffe/assets/icon.svg?v=1",
+    "prodUrl": "https://mrthomaslef.github.io/allinone/webinaire-stacoffe/",
+    "githubUrl": "https://github.com/Mrthomaslef/allinone/tree/main/webinaire-stacoffe",
+    "pushedAt": "2026-12-02T19:00:00Z"
+  },
+  {
     "id": "masterclass-osteocool",
     "title": "Masterclass OsteoCool — Fiche résumé",
     "subtitle": "Cours 1 : RF bipolaire refroidie OsteoCool (marges, courbes, réglages, ciment, PMSI) · Cours 2 : stratégie RCP des métastases rachidiennes · Cours 3 : drill kiss en scopie seule, pose des thermocouples (transforaminal, transpédiculaire), autres systèmes · Cours 4 : cas entre centres · 26 questions de quiz",
