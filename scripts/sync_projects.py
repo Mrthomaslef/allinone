@@ -37,6 +37,14 @@ KNOWN_METADATA = {
         "prodUrl": "https://mrthomaslef.github.io/tradingvue/",
         "logoUrl": "assets/tradingvue-icon.svg?v=1",
     },
+    "marches-predictifs": {
+        "title": "Marchés Prédictifs",
+        "subtitle": "Probabilités des grands événements (géopolitique, élections, France, Fed, IA…) agrégées depuis Polymarket, Kalshi & Manifold · màj horaire",
+        "category": "daily-tools",
+        "emoji": "🔮",
+        "prodUrl": "https://mrthomaslef.github.io/marches-predictifs/",
+        "logoUrl": "assets/marches-predictifs-icon.svg?v=1",
+    },
     "bestrepo": {
         "title": "BestRepo — Meilleurs dépôts GitHub",
         "subtitle": "122 dépôts GitHub les plus étoilés classés en 12 centres d'intérêt (IA locale, DICOM, Second Brain, PWA, auto-hébergement, jeux…) · À quoi ça sert, comment t'en servir & commande à copier",
