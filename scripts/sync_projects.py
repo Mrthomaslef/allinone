@@ -39,11 +39,11 @@ KNOWN_METADATA = {
     },
     "marches-predictifs": {
         "title": "Marchés Prédictifs",
-        "subtitle": "Probabilités des grands événements (géopolitique, élections, France, Fed, IA…) agrégées depuis Polymarket, Kalshi & Manifold · màj horaire",
+        "subtitle": "Probabilités des grands événements (géopolitique, élections, France, Fed, IA…) agrégées depuis Polymarket, Kalshi & Manifold + prix du Bitcoin estimé mois par mois · màj horaire",
         "category": "daily-tools",
         "emoji": "🔮",
         "prodUrl": "https://mrthomaslef.github.io/marches-predictifs/",
-        "logoUrl": "assets/marches-predictifs-icon.svg?v=2",
+        "logoUrl": "assets/marches-predictifs-icon.svg?v=3",
     },
     "bestrepo": {
         "title": "BestRepo — Meilleurs dépôts GitHub",
