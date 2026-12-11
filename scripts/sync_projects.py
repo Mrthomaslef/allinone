@@ -13,6 +13,14 @@ import urllib.request
 GITHUB_USERNAME = "Mrthomaslef"
 
 KNOWN_METADATA = {
+    "idees-design": {
+        "title": "Idées Design — Carnet d'idées",
+        "subtitle": "Mes idées de design à partager : objets imprimés en 3D, déco, typographie · vue 3D interactive, rendus, fiche d'impression & STL à télécharger · 1re idée : lettres murales RADIO B à rayures",
+        "category": "daily-tools",
+        "emoji": "💡",
+        "prodUrl": "https://mrthomaslef.github.io/idees-design/",
+        "logoUrl": "assets/idees-design-icon.svg?v=1",
+    },
     "cockpit-cochin": {
         "title": "Cockpit Cochin — Bureau Radio B",
         "subtitle": "Tableau de bord du bureau : mes vacations matin/après-midi, garde (senior + interne), staffs / cours / Cas du mardi / réunions, planning des internes de la semaine et accès direct aux outils · flux pour le compagnon ESP32 · aucune donnée patient",
