@@ -43,7 +43,7 @@ KNOWN_METADATA = {
         "category": "daily-tools",
         "emoji": "🔮",
         "prodUrl": "https://mrthomaslef.github.io/marches-predictifs/",
-        "logoUrl": "assets/marches-predictifs-icon.svg?v=1",
+        "logoUrl": "assets/marches-predictifs-icon.svg?v=2",
     },
     "bestrepo": {
         "title": "BestRepo — Meilleurs dépôts GitHub",
