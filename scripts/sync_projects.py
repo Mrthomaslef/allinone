@@ -441,6 +441,13 @@ KNOWN_METADATA = {
         "prodUrl": "https://mrthomaslef.github.io/m4-gaming/",
         "logoUrl": "assets/m4-gaming-icon.png",
     },
+    "duel-musical": {
+        "title": "Duel Musical — Soirée Tubes",
+        "subtitle": "Tournoi de tubes pour les soirées : 2 clips s'affrontent, on vote jusqu'au tube de la soirée (castable iPhone → TV)",
+        "category": "games-family",
+        "emoji": "🎤",
+        "logoUrl": "assets/duel-musical-icon.png",
+    },
     "monopoly": {
         "title": "Jolly Roger's — Monopoly 3D",
         "subtitle": "Jeu de plateau Monopoly 3D des Caraïbes (Batailles navales, Îles & Trésors)",
