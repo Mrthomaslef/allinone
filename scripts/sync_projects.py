@@ -15,7 +15,7 @@ GITHUB_USERNAME = "Mrthomaslef"
 KNOWN_METADATA = {
     "idees-design": {
         "title": "Idées Design — Carnet d'idées",
-        "subtitle": "Mes idées de design à partager : objets imprimés en 3D, déco, typographie · vue 3D interactive, rendus, fiche d'impression & STL à télécharger · 2 idées : lettres murales RADIO B à rayures, cadre à perles des chefs de clinique",
+        "subtitle": "Mes idées de design à partager : objets imprimés en 3D, déco, typographie · vue 3D interactive, rendus, fiche d'impression & STL à télécharger · 3 idées : lettres murales RADIO B à rayures, cadre à perles et plaque aux deux fémurs (scanner) des chefs de clinique",
         "category": "daily-tools",
         "emoji": "💡",
         "prodUrl": "https://mrthomaslef.github.io/idees-design/",
