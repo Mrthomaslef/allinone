@@ -253,6 +253,13 @@ KNOWN_METADATA = {
         "prodUrl": "https://mrthomaslef.github.io/allinone/stats-youtube/",
         "logoUrl": "stats-youtube/icon.svg",
     },
+    "fractures-ia": {
+        "title": "Fractures IA — Neon · Opus · Gleamer",
+        "subtitle": "Benchmark détection de fractures aux urgences de Cochin : radios annotées, CR IA, statistiques, manuscrit & relecture en aveugle",
+        "category": "medical-imaging",
+        "emoji": "🦴",
+        "logoUrl": "https://mrthomaslef.github.io/fractures-ia/icon.svg",
+    },
     "biblioosteo": {
         "title": "BiblioOstéo Cochin",
         "subtitle": "Portail bibliographique, résumés cliniques & sélection 🎓 Internes (RI & Ostéo)",

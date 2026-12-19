@@ -1,5 +1,16 @@
 [
   {
+    "id": "fractures-ia",
+    "title": "Fractures IA — Neon · Opus · Gleamer",
+    "subtitle": "Benchmark détection de fractures aux urgences de Cochin : radios annotées, CR IA, statistiques, manuscrit & relecture en aveugle",
+    "category": "medical-imaging",
+    "emoji": "🦴",
+    "logoUrl": "https://mrthomaslef.github.io/fractures-ia/icon.svg",
+    "prodUrl": "https://mrthomaslef.github.io/fractures-ia/",
+    "githubUrl": "https://github.com/Mrthomaslef/fractures-ia",
+    "pushedAt": "2026-12-19T15:00:00Z"
+  },
+  {
     "id": "pokemon-play-it",
     "title": "Pokémon : À toi de jouer ! (Play It! 1999)",
     "subtitle": "JCC Pokémon 1999 sur mobile · 228 cartes FR, Boosters, Création de Deck (mode auto 30/60 cartes, Énergies illimitées), Duel IA, Multijoueur & Tutoriel Juliette",
