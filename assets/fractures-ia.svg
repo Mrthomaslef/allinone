@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#132232"/><stop offset="1" stop-color="#0a121a"/></linearGradient>
+    <linearGradient id="os" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fa"/><stop offset="1" stop-color="#b9c6d2"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#5fb7ff" stop-opacity=".35"/><stop offset="1" stop-color="#5fb7ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="56" fill="url(#glow)"/>
+  <!-- os long (radius) avec trait de fracture -->
+  <g transform="rotate(-35 64 64)">
+    <path d="M56 14c-7 0-12 5-12 11 0 5 4 8 8 9v26h20V34c4-1 8-4 8-9 0-6-5-11-12-11-2 0-4 1-6 2-2-1-4-2-6-2z" fill="url(#os)"/>
+    <path d="M52 68v26c-4 1-8 4-8 9 0 6 5 11 12 11 2 0 4-1 6-2 2 1 4 2 6 2 7 0 12-5 12-11 0-5-4-8-8-9V68z" fill="url(#os)"/>
+    <path d="M50 61l8 4 6-5 8 5" fill="none" stroke="#ff5a5a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- cadres de détection : Neon (bleu), Opus (orange), consensus (jaune) -->
+  <rect x="38" y="44" width="46" height="38" rx="4" fill="none" stroke="#38c8ff" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <rect x="44" y="48" width="44" height="36" rx="4" fill="none" stroke="#ff8a3c" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <rect x="40" y="46" width="46" height="37" rx="5" fill="none" stroke="#ffd000" stroke-width="3.5"/>
+  <circle cx="98" cy="100" r="14" fill="#ffd000"/><text x="98" y="105" text-anchor="middle" font-family="Helvetica,Arial" font-weight="800" font-size="13" fill="#111">IA</text>
+</svg>

@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Agent Tracking • Gemini &amp; Claude</title>
+  <meta name="description" content="Agent Tracking : suivi en temps réel des tokens utilisés, du coût API estimé et des quotas Gemini & Claude." />
+  <meta name="theme-color" content="#090D16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Agent Tracking" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/icon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #090D16;
+      color: #F8FAFC;
+      min-height: 100dvh;
+      margin: 0;
+      overscroll-behavior-y: auto; overflow-y: auto; overflow-x: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .bar-fill {
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #ptr-container {
+      height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: height 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
+    }
+    #ptr-container.dragging {
+      transition: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30">
+
+  <!-- PULL-TO-REFRESH -->
+  <div id="ptr-container" class="flex items-center justify-center w-full max-w-lg mx-auto" style="margin-top: var(--safe-top);">
+    <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-xs font-semibold text-slate-300 shadow-lg">
+      <svg id="ptr-spinner" class="w-4 h-4 text-cyan-400 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+      <span id="ptr-label">Tirer pour actualiser</span>
+    </div>
+  </div>
+
+  <div class="max-w-lg md:max-w-4xl lg:max-w-5xl mx-auto min-h-dvh flex flex-col px-4 sm:px-6 lg:px-8" style="padding-top: max(0.75rem, var(--safe-top)); padding-bottom: max(1.5rem, var(--safe-bottom));">
+
+    <!-- HEADER ÉPURÉ -->
+    <header class="pt-2 md:pt-5 pb-3.5 md:pb-5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a
+          href="../"
+          title="Retour au Tapp Store"
+          class="p-2 md:px-3 md:py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition active:scale-95 shrink-0 inline-flex items-center gap-1.5 text-xs font-bold"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span class="hidden md:inline">Tapp Store</span>
+        </a>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg md:text-2xl font-extrabold text-white truncate">Agent Tracking</h1>
+            <span id="conn-dot" class="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+          </div>
+          <p id="conn-label" class="text-[11px] md:text-xs text-slate-400 truncate">Gemini &amp; Claude • Temps réel</p>
+        </div>
+      </div>
+
+      <button
+        onclick="fetchLiveQuota(true)"
+        class="p-2 md:px-3.5 md:py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition active:scale-95 shrink-0 inline-flex items-center gap-1.5 text-xs font-bold"
+        title="Actualiser"
+      >
+        <svg id="refresh-icon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span class="hidden md:inline">Actualiser</span>
+      </button>
+    </header>
+
+    <main class="flex-1 space-y-3 md:space-y-4">
+
+      <!-- 1. TOTAL TOKENS & PRIX API ESTIMÉ -->
+      <section class="card rounded-2xl p-3.5 md:p-5 space-y-2.5 md:space-y-0 md:grid md:grid-cols-12 md:gap-4 md:items-center">
+        <div class="grid grid-cols-2 gap-2.5 md:gap-3.5 md:col-span-7">
+          <div class="p-3 md:p-4 rounded-xl bg-slate-950/75 border border-white/10">
+            <div class="text-[11px] md:text-xs text-slate-400 font-semibold">Tokens utilisés (30j)</div>
+            <div id="tot-tokens" class="text-xl md:text-2xl font-extrabold text-white mt-0.5 tabular-nums">--</div>
+            <div id="tot-tokens-cache" class="text-[10px] md:text-xs text-slate-500 mt-0.5 tabular-nums">Cache : --</div>
+          </div>
+
+          <div class="p-3 md:p-4 rounded-xl bg-slate-950/75 border border-emerald-400/20">
+            <div class="text-[11px] md:text-xs text-slate-400 font-semibold">Prix API estimé</div>
+            <div id="tot-cost-eur" class="text-xl md:text-2xl font-extrabold text-emerald-300 mt-0.5 tabular-nums">-- €</div>
+            <div id="tot-cost-usd" class="text-[10px] md:text-xs text-slate-400 mt-0.5 tabular-nums">~-- $ • Abo actif (0 €)</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 md:gap-2.5 text-center md:col-span-5">
+          <div class="py-1.5 md:py-3 px-2 rounded-lg md:rounded-xl bg-slate-950/50 border border-white/5">
+            <div class="text-[10px] md:text-xs text-slate-400">5 heures</div>
+            <div id="period-5h" class="text-[11px] md:text-xs font-bold text-white tabular-nums mt-0.5">--</div>
+          </div>
+          <div class="py-1.5 md:py-3 px-2 rounded-lg md:rounded-xl bg-slate-950/50 border border-white/5">
+            <div class="text-[10px] md:text-xs text-slate-400">Aujourd'hui</div>
+            <div id="period-today" class="text-[11px] md:text-xs font-bold text-white tabular-nums mt-0.5">--</div>
+          </div>
+          <div class="py-1.5 md:py-3 px-2 rounded-lg md:rounded-xl bg-slate-950/50 border border-white/5">
+            <div class="text-[10px] md:text-xs text-slate-400">7 jours</div>
+            <div id="period-7d" class="text-[11px] md:text-xs font-bold text-white tabular-nums mt-0.5">--</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRILLE DESKTOP : GEMINI & CLAUDE CÔTE À CÔTE -->
+      <div class="space-y-3 md:space-y-0 md:grid md:grid-cols-2 md:gap-4 md:items-start">
+      <!-- 2. GEMINI -->
+      <section class="card rounded-2xl p-3.5 md:p-5 border-sky-400/20 space-y-2.5 md:space-y-3.5 h-full">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sm">✨</span>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <h2 class="text-sm font-extrabold text-white leading-tight">Gemini</h2>
+                <span id="gem-plan-badge" class="px-1.5 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/30 text-[10px] font-bold text-sky-300 leading-none">Google AI Ultra</span>
+              </div>
+              <p id="gem-tokens-badge" class="text-[11px] font-semibold text-sky-300 tabular-nums mt-0.5">-- tokens</p>
+            </div>
+          </div>
+          <span id="gem-cost-badge" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/25 text-xs font-extrabold text-emerald-300 tabular-nums">
+            -- € (-- $)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <!-- 5h Gemini -->
+          <div class="p-2.5 rounded-xl bg-slate-950/70 border border-white/5 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-400 font-semibold">Session 5h</span>
+              <span id="gem-5h-rem" class="font-extrabold text-white tabular-nums">--%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div id="gem-5h-bar" class="bar-fill h-full rounded-full bg-gradient-to-r from-emerald-400 to-sky-400" style="width: 100%"></div>
+            </div>
+            <div id="gem-5h-reset" class="text-[10px] text-slate-400 tabular-nums truncate">Reset --</div>
+          </div>
+
+          <!-- 7j Gemini -->
+          <div class="p-2.5 rounded-xl bg-slate-950/70 border border-white/5 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-400 font-semibold">Semaine 7j</span>
+              <span id="gem-wk-rem" class="font-extrabold text-white tabular-nums">--%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div id="gem-wk-bar" class="bar-fill h-full rounded-full bg-gradient-to-r from-sky-400 to-indigo-400" style="width: 100%"></div>
+            </div>
+            <div id="gem-wk-reset" class="text-[10px] text-slate-400 tabular-nums truncate">Reset --</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CLAUDE -->
+      <section class="card rounded-2xl p-3.5 md:p-5 border-amber-400/20 space-y-2.5 md:space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-sm">🟠</span>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <h2 class="text-sm font-extrabold text-white leading-tight">Claude</h2>
+                <span id="claude-plan-badge" class="px-1.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/30 text-[10px] font-bold text-amber-300 leading-none">Claude Max (5x)</span>
+              </div>
+              <p id="claude-tokens-badge" class="text-[11px] font-semibold text-amber-300 tabular-nums mt-0.5">-- tokens</p>
+            </div>
+          </div>
+          <span id="claude-cost-badge" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/25 text-xs font-extrabold text-emerald-300 tabular-nums">
+            -- € (-- $)
+          </span>
+        </div>
+
+        <!-- Quota Claude via Antigravity (Google AI Ultra • Partagé 3P) -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-[10px] px-0.5">
+            <span class="font-bold uppercase tracking-wider text-slate-400">Via Antigravity (Quota 3P partagé)</span>
+            <span id="tp-status-badge" class="font-bold text-rose-400">--</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <!-- 5h 3P -->
+            <div class="p-2.5 rounded-xl bg-slate-950/70 border border-white/5 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-400 font-semibold">Session 5h</span>
+                <span id="tp-5h-rem" class="font-extrabold text-white tabular-nums">--%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                <div id="tp-5h-bar" class="bar-fill h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-400" style="width: 100%"></div>
+              </div>
+              <div id="tp-5h-reset" class="text-[10px] text-slate-400 tabular-nums truncate">Reset --</div>
+            </div>
+
+            <!-- 7j 3P -->
+            <div class="p-2.5 rounded-xl bg-slate-950/70 border border-white/5 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-400 font-semibold">Semaine 7j</span>
+                <span id="tp-wk-rem" class="font-extrabold text-white tabular-nums">--%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                <div id="tp-wk-bar" class="bar-fill h-full rounded-full bg-gradient-to-r from-orange-400 to-amber-300" style="width: 100%"></div>
+              </div>
+              <div id="tp-wk-reset" class="text-[10px] text-slate-400 tabular-nums truncate">Reset --</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quota Claude Max Direct (Anthropic CLI) -->
+        <div class="space-y-1.5 pt-1 border-t border-white/5">
+          <div class="flex items-center justify-between text-[10px] px-0.5">
+            <span id="claude-direct-title" class="font-bold uppercase tracking-wider text-slate-400">Claude Max (5x) Direct (Anthropic CLI)</span>
+            <span id="claude-direct-badge" class="font-bold text-emerald-400">Actif ✓</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <!-- 5h Claude Direct -->
+            <div class="p-2.5 rounded-xl bg-slate-950/70 border border-white/5 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-400 font-semibold">Session 5h</span>
+                <span id="claude-5h-rem" class="font-extrabold text-white tabular-nums">--%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                <div id="claude-5h-bar" class="bar-fill h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400" style="width: 100%"></div>
+              </div>
+              <div id="claude-5h-reset" class="text-[10px] text-slate-400 tabular-nums truncate">Reset --</div>
+            </div>
+
+            <!-- 7j Claude Direct -->
+            <div class="p-2.5 rounded-xl bg-slate-950/70 border border-white/5 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-400 font-semibold">Semaine 7j</span>
+                <span id="claude-wk-rem" class="font-extrabold text-white tabular-nums">--%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                <div id="claude-wk-bar" class="bar-fill h-full rounded-full bg-gradient-to-r from-orange-400 to-amber-300" style="width: 100%"></div>
+              </div>
+              <div id="claude-wk-reset" class="text-[10px] text-slate-400 tabular-nums truncate">Reset --</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <!-- 4. ÉCOSYSTÈME : GITHUB + SERVICES GRATUITS -->
+      <section id="eco-section" class="card rounded-2xl p-3.5 md:p-5 border-violet-400/20 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center text-sm">🌐</span>
+            <div>
+              <h2 class="text-sm font-extrabold text-white leading-tight">Écosystème & limites gratuites</h2>
+              <p id="eco-checked" class="text-[11px] font-semibold text-violet-300 tabular-nums">GitHub • Supabase • Vercel • Cloudflare</p>
+            </div>
+          </div>
+          <span id="eco-alert" class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-extrabold text-slate-300">--</span>
+        </div>
+        <div id="eco-grid" class="space-y-2.5 md:space-y-0 md:grid md:grid-cols-2 md:gap-3">
+          <div class="text-xs text-slate-500">Chargement des stats…</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const CACHE_KEY = 'agent_tracking_live_quota_cache_v5';
+    const LOCAL_API = 'http://127.0.0.1:8787/api/quota';
+    const GITHUB_RAW_JSON = 'https://raw.githubusercontent.com/Mrthomaslef/allinone/main/gemini-ultra/quota-live.json';
+
+    let currentData = null;
+
+    function formatTokens(t) {
+      const val = Number(t) || 0;
+      if (val <= 0) return '0';
+      if (val >= 1e9) return (val / 1e9).toFixed(2).replace('.', ',') + ' Md';
+      if (val >= 1e6) return (val / 1e6).toFixed(1).replace('.', ',') + ' M';
+      if (val >= 1e3) return Math.round(val / 1e3) + ' k';
+      return String(val);
+    }
+
+    function formatEur(val) {
+      const n = Number(val) || 0;
+      if (n >= 100) return '~' + Math.round(n).toLocaleString('fr-FR') + ' €';
+      if (n >= 10) return '~' + n.toFixed(1).replace('.', ',') + ' €';
+      return '~' + n.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    function formatUsd(val) {
+      const n = Number(val) || 0;
+      if (n >= 100) return Math.round(n).toLocaleString('fr-FR') + ' $';
+      if (n >= 10) return n.toFixed(1).replace('.', ',') + ' $';
+      return n.toFixed(2).replace('.', ',') + ' $';
+    }
+
+    function formatCountdown(resetsAtIso) {
+      if (!resetsAtIso) return '100% dispo ✓';
+      const diffMs = Date.parse(resetsAtIso) - Date.now();
+      if (Number.isNaN(diffMs) || diffMs <= 0) return 'Réinitialisé ✓';
+      const totalSec = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      if (days > 0) return `Reset ${days}j ${hours}h`;
+      return `Reset ${hours}h ${mins}m`;
+    }
+
+    function effectiveWindow(win) {
+      if (!win) return { remainingPercent: 100, usedPercent: 0 };
+      if (win.resetsAt && Date.now() >= Date.parse(win.resetsAt)) {
+        return { ...win, remainingPercent: 100, usedPercent: 0 };
+      }
+      return win;
+    }
+
+    function escHtml(v) {
+      return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function ecoBar(label, pct, detail) {
+      const p = Math.max(0, Math.min(100, Number(pct) || 0));
+      const color = p >= 90 ? 'from-rose-500 to-rose-400' : p >= 70 ? 'from-amber-400 to-orange-400' : 'from-emerald-400 to-sky-400';
+      return `<div class="space-y-1">
+        <div class="flex items-center justify-between text-[11px] gap-2"><span class="text-slate-400 font-semibold truncate">${escHtml(label)}</span><span class="font-extrabold text-white tabular-nums shrink-0">${escHtml(detail)}</span></div>
+        <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="bar-fill h-full rounded-full bg-gradient-to-r ${color}" style="width:${Math.max(2, p)}%"></div></div>
+      </div>`;
+    }
+
+    function ecoStat(label, value) {
+      return `<div class="py-1.5 px-2 rounded-lg bg-slate-950/50 border border-white/5 text-center"><div class="text-[10px] text-slate-400">${escHtml(label)}</div><div class="text-[11px] md:text-xs font-bold text-white tabular-nums mt-0.5">${escHtml(value)}</div></div>`;
+    }
+
+    function ecoCard(icon, title, badge, badgeOk, body) {
+      const bc = badgeOk ? 'bg-emerald-500/15 border-emerald-400/25 text-emerald-300' : 'bg-rose-500/15 border-rose-400/30 text-rose-300';
+      return `<div class="p-3 rounded-xl bg-slate-950/70 border border-white/5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2"><div class="flex items-center gap-1.5 min-w-0"><span class="text-sm">${icon}</span><span class="text-xs font-extrabold text-white truncate">${escHtml(title)}</span></div>
+        <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold shrink-0 ${bc}">${escHtml(badge)}</span></div>${body}</div>`;
+    }
+
+    function renderEcosystem(eco) {
+      const grid = document.getElementById('eco-grid');
+      if (!grid) return;
+      if (!eco) { grid.innerHTML = '<div class="text-xs text-slate-500">Stats écosystème indisponibles (daemon Mac hors ligne ?)</div>'; return; }
+      const cards = [];
+      let alerts = 0;
+
+      const gh = eco.github;
+      if (gh) {
+        const a = gh.allinoneRepo || {}, rl = gh.apiRateLimit || {}, lim = gh.limits || {};
+        const top = (gh.topRepos || []).slice(0, 4).map(r =>
+          ecoBar(`${r.name}${r.hasPages ? ' • Pages' : ''}`, r.usedPercentOf1Gb, `${r.sizeMb} Mo / 1 Go`)).join('');
+        cards.push(ecoCard('🐙', `GitHub • ${gh.username || ''}`, gh.plan || 'Free', true, `
+          <div class="grid grid-cols-3 gap-1.5">${ecoStat('Repos', `${gh.totalRepos ?? '--'} (${gh.privateRepos ?? 0} privé)`)}${ecoStat('Pages actives', gh.pagesActiveCount ?? '--')}${ecoStat('Stockage total', `${gh.totalStorageMb ?? '--'} Mo`)}</div>
+          <div class="grid grid-cols-3 gap-1.5">${ecoStat('allinone commits', a.commitsCount ?? '--')}${ecoStat('Apps Tapp Store', a.appsCount ?? '--')}${ecoStat('Dernier push', a.pushedAt ? new Date(a.pushedAt).toLocaleString('fr-FR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : '--')}</div>
+          ${ecoBar('allinone (limite conseillée 1 Go)', a.usedPercent, `${a.sizeMb ?? '--'} Mo`)}
+          ${ecoBar('API GitHub (heure)', rl.usedPercent, `${rl.remaining ?? '--'} / ${rl.limit ?? '--'} restants`)}
+          <div class="text-[10px] text-slate-500 font-semibold pt-0.5">Plus gros repos</div>${top}
+          <div class="text-[10px] text-slate-500">Limites Free : Pages ${lim.pagesBandwidthMonthlyGb ?? 100} Go/mois • ${lim.pagesBuildsPerHour ?? 10} builds/h • Actions ${lim.actionsMinutesMonthly ?? 2000} min/mois</div>`));
+      }
+
+      const sb = eco.supabase;
+      if (sb) {
+        const projs = (sb.projects || []).map(p => {
+          const ok = p.status === 'online';
+          if (!ok) alerts++;
+          const bars = ok
+            ? ecoBar('Stockage fichiers', p.storageUsedPercent, `${p.storageUsedMb ?? '--'} / ${p.storageLimitMb ?? 1024} Mo`) +
+              ecoBar('Base de données (estim.)', p.dbUsedPercent, `${p.dbEstimatedMb ?? '--'} / ${p.dbLimitMb ?? 500} Mo`)
+            : ecoBar(`Egress (${p.egressLimitGb ?? 5} Go/mois)`, p.egressUsedPercent ?? 100, 'DÉPASSÉ');
+          return `<div class="p-2 rounded-lg bg-white/[0.03] border ${ok ? 'border-white/5' : 'border-rose-400/30'} space-y-1.5">
+            <div class="text-[11px] font-bold text-white truncate">${escHtml(p.name)}</div>
+            <div class="text-[10px] ${ok ? 'text-emerald-300' : 'text-rose-300'} font-semibold">${escHtml(p.statusLabel)}</div>
+            <div class="text-[10px] text-slate-500 truncate">${escHtml((p.apps || []).join(' • '))}${p.quizQuestionsCount ? ` • ${p.quizQuestionsCount} questions` : ''}</div>${bars}</div>`;
+        }).join('');
+        const allOk = (sb.projects || []).every(p => p.status === 'online');
+        const l = sb.limits || {};
+        cards.push(ecoCard('⚡', 'Supabase', allOk ? 'Free • OK' : 'Free • Restreint', allOk, `${projs}
+          <div class="text-[10px] text-slate-500">Limites Free/projet : DB ${l.dbSizeMb ?? 500} Mo • Stockage ${l.storageSizeMb ?? 1024} Mo • Egress ${l.egressMonthlyGb ?? 5} Go/mois • ${(l.mauMonthly ?? 50000).toLocaleString('fr-FR')} MAU</div>`));
+      }
+
+      const vc = eco.vercel;
+      if (vc) {
+        const ok = vc.status === 'online';
+        if (!ok) alerts++;
+        const l = vc.limits || {};
+        cards.push(ecoCard('▲', vc.name || 'Vercel Hobby', ok ? 'En ligne' : 'Hors ligne', ok, `
+          <div class="text-[11px] text-slate-300"><span class="font-bold text-white">${escHtml(vc.project)}</span> • ${escHtml(vc.prodUrl)}</div>
+          <div class="grid grid-cols-3 gap-1.5">${ecoStat('Latence', vc.latencyMs != null ? `${vc.latencyMs} ms` : '--')}${ecoStat('Cache Edge', (vc.edgeCacheStatus || '--').split(' ')[0])}${ecoStat('Déploiements', vc.deploymentsCount ?? '--')}</div>
+          <div class="text-[10px] text-slate-500">Limites Hobby : ${l.bandwidthMonthlyGb ?? 100} Go/mois • ${(l.functionsInvocationsMonthly ?? 100000).toLocaleString('fr-FR')} invocations • ${l.deploymentsPerDay ?? 100} déploiements/jour</div>
+          ${(vc.protections || []).length ? `<div class="text-[10px] text-slate-500">🛡️ ${escHtml(vc.protections.join(' • '))}</div>` : ''}`));
+      }
+
+      const cf = eco.cloudflare;
+      if (cf) {
+        const ds = cf.daemons || [];
+        const ok = (cf.activeTunnelsCount ?? 0) >= (cf.totalTunnelsCount ?? ds.length);
+        const rows = ds.map(d => `<div class="flex items-center justify-between text-[11px]"><span class="text-slate-300 truncate">${d.online ? '🟢' : '🔴'} ${escHtml(d.name)}</span><span class="text-slate-500 tabular-nums shrink-0">:${escHtml(d.port)}</span></div>`).join('');
+        cards.push(ecoCard('☁️', 'Cloudflare Tunnels', `${cf.activeTunnelsCount ?? '--'}/${cf.totalTunnelsCount ?? '--'} actifs`, ok, `
+          <div class="text-[10px] text-slate-500">${escHtml(cf.plan)}</div><div class="space-y-1">${rows}</div>
+          <div class="text-[10px] text-slate-500">Limite Quick Tunnel : ${(cf.limits && cf.limits.concurrentRequestsLimit) ?? 200} requêtes simultanées • URL change à chaque redémarrage</div>`));
+      }
+
+      grid.innerHTML = cards.join('') || '<div class="text-xs text-slate-500">Aucune donnée</div>';
+      const badge = document.getElementById('eco-alert');
+      badge.textContent = alerts ? `⚠️ ${alerts} alerte${alerts > 1 ? 's' : ''}` : '✓ Tout est OK';
+      badge.className = `px-2.5 py-1 rounded-lg border text-xs font-extrabold ${alerts ? 'bg-rose-500/15 border-rose-400/30 text-rose-300' : 'bg-emerald-500/15 border-emerald-400/25 text-emerald-300'}`;
+      if (eco.checkedAt) document.getElementById('eco-checked').textContent = `Vérifié ${new Date(eco.checkedAt).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'})} • GitHub • Supabase • Vercel • Cloudflare`;
+    }
+
+    function renderUI(data) {
+      if (!data || !data.windows) return;
+      currentData = data;
+
+      const ts = data.tokenSummary || {};
+      const w5 = effectiveWindow(data.windows.fiveHour);
+      const ww = effectiveWindow(data.windows.weekly);
+      const wm = data.windows.monthly || {};
+      const tp5 = effectiveWindow(data.windows.thirdParty5h || { remainingPercent: 100, usedPercent: 0 });
+      const tpw = effectiveWindow(data.windows.thirdPartyWeekly || { remainingPercent: 100, usedPercent: 0 });
+      const c5 = effectiveWindow(data.windows.claudeFiveHour || { remainingPercent: 100, usedPercent: 0 });
+      const cw = effectiveWindow(data.windows.claudeWeekly || { remainingPercent: 100, usedPercent: 0 });
+
+      const byModel = ts.byModel || [];
+      const gemModel = ts.gemini || byModel.find(m => !m.id.includes('claude')) || {};
+      const claudeModel = ts.claude || byModel.find(m => m.id.includes('claude')) || {};
+
+      const totTokens = ts.thirtyDays?.activeTokens || wm.tokensRolling30d || wm.tokensCount || 0;
+      const totCache = ts.thirtyDays?.totalTokensWithCache || wm.totalTokensWithCache30d || 0;
+      const totUsd = ts.thirtyDays?.apiCostUsd ?? wm.apiCostUsd30d ?? 0;
+      const totEur = ts.thirtyDays?.apiCostEur ?? wm.apiCostEur30d ?? (totUsd * 0.92);
+
+      document.getElementById('tot-tokens').textContent = `${formatTokens(totTokens)} tok`;
+      document.getElementById('tot-tokens-cache').textContent = `Avec cache : ${formatTokens(totCache)} tok`;
+      document.getElementById('tot-cost-eur').textContent = formatEur(totEur);
+      document.getElementById('tot-cost-usd').textContent = `~${formatUsd(totUsd)} • Abo actif (0 €)`;
+
+      // Périodes 5h / Aujourd'hui / 7j
+      const b5h = ts.fiveHour || { activeTokens: w5.tokensWindow || 0, apiCostEur: w5.apiCostEurWindow || 0 };
+      const bToday = ts.today || { activeTokens: w5.tokensRolling || 0, apiCostEur: w5.apiCostEurRolling || 0 };
+      const b7d = ts.sevenDays || { activeTokens: ww.tokensRolling || 0, apiCostEur: ww.apiCostEurRolling || 0 };
+
+      document.getElementById('period-5h').textContent = `${formatTokens(b5h.activeTokens)} • ${formatEur(b5h.apiCostEur)}`;
+      document.getElementById('period-today').textContent = `${formatTokens(bToday.activeTokens)} • ${formatEur(bToday.apiCostEur)}`;
+      document.getElementById('period-7d').textContent = `${formatTokens(b7d.activeTokens)} • ${formatEur(b7d.apiCostEur)}`;
+
+      // Gemini
+      const gemPlan = data.subscription?.planName || 'Google AI Ultra';
+      const gemPlanEl = document.getElementById('gem-plan-badge');
+      if (gemPlanEl) gemPlanEl.textContent = gemPlan;
+
+      const gemTok = gemModel.activeTokens ?? Math.round(totTokens * 0.96);
+      const gemUsd = gemModel.apiCostUsd ?? (totUsd * 0.91);
+      const gemEur = gemModel.apiCostEur ?? (gemUsd * 0.92);
+      document.getElementById('gem-cost-badge').textContent = `${formatEur(gemEur)} (${formatUsd(gemUsd)})`;
+      document.getElementById('gem-tokens-badge').textContent = `${formatTokens(gemTok)} tokens`;
+
+      document.getElementById('gem-5h-rem').textContent = `${Math.round(w5.remainingPercent)}%`;
+      document.getElementById('gem-5h-bar').style.width = `${Math.max(2, w5.remainingPercent)}%`;
+
+      document.getElementById('gem-wk-rem').textContent = `${Math.round(ww.remainingPercent)}%`;
+      document.getElementById('gem-wk-bar').style.width = `${Math.max(2, ww.remainingPercent)}%`;
+
+      // Claude
+      const claudePlan = data.claudeSubscription?.planName || 'Claude Max (5x)';
+      const claudePlanEl = document.getElementById('claude-plan-badge');
+      if (claudePlanEl) claudePlanEl.textContent = claudePlan;
+      const claudeDirectTitleEl = document.getElementById('claude-direct-title');
+      if (claudeDirectTitleEl) claudeDirectTitleEl.textContent = `${claudePlan} Direct (Anthropic CLI)`;
+
+      const claudeTok = claudeModel.activeTokens ?? Math.max(0, totTokens - gemTok);
+      const claudeUsd = claudeModel.apiCostUsd ?? Math.max(0, totUsd - gemUsd);
+      const claudeEur = claudeModel.apiCostEur ?? (claudeUsd * 0.92);
+      document.getElementById('claude-cost-badge').textContent = `${formatEur(claudeEur)} (${formatUsd(claudeUsd)})`;
+      document.getElementById('claude-tokens-badge').textContent = `${formatTokens(claudeTok)} tokens`;
+
+      // Claude via Antigravity (3P)
+      const tpWkExhausted = tpw.remainingPercent <= 0.1;
+      const tp5RemDisplay = tpWkExhausted ? 0 : Math.round(tp5.remainingPercent);
+      const tpWkRemDisplay = Math.round(tpw.remainingPercent);
+
+      const tpBadge = document.getElementById('tp-status-badge');
+      if (tpBadge) {
+        if (tpWkExhausted) {
+          tpBadge.textContent = 'Limite semaine atteinte (0%)';
+          tpBadge.className = 'font-bold text-rose-400';
+        } else {
+          tpBadge.textContent = `${tpWkRemDisplay}% dispo`;
+          tpBadge.className = 'font-bold text-amber-300';
+        }
+      }
+
+      document.getElementById('tp-5h-rem').textContent = tpWkExhausted ? `0% (${Math.round(tp5.remainingPercent)}%)` : `${tp5RemDisplay}%`;
+      document.getElementById('tp-5h-bar').style.width = `${tpWkExhausted ? 0 : Math.max(2, tp5.remainingPercent)}%`;
+
+      document.getElementById('tp-wk-rem').textContent = `${tpWkRemDisplay}%`;
+      document.getElementById('tp-wk-bar').style.width = `${tpWkExhausted ? 0 : Math.max(2, tpw.remainingPercent)}%`;
+
+      // Claude Max Direct
+      document.getElementById('claude-5h-rem').textContent = `${Math.round(c5.remainingPercent)}%`;
+      document.getElementById('claude-5h-bar').style.width = `${Math.max(2, c5.remainingPercent)}%`;
+
+      document.getElementById('claude-wk-rem').textContent = `${Math.round(cw.remainingPercent)}%`;
+      document.getElementById('claude-wk-bar').style.width = `${Math.max(2, cw.remainingPercent)}%`;
+
+      try { renderEcosystem(data.ecosystem); } catch (e) { console.warn('eco render', e); }
+      updateTimers();
+    }
+
+    function updateTimers() {
+      if (!currentData || !currentData.windows) return;
+      const w5 = currentData.windows.fiveHour;
+      const ww = currentData.windows.weekly;
+      const tp5 = currentData.windows.thirdParty5h;
+      const tpw = currentData.windows.thirdPartyWeekly;
+      const c5 = currentData.windows.claudeFiveHour;
+      const cw = currentData.windows.claudeWeekly;
+
+      if (w5) document.getElementById('gem-5h-reset').textContent = formatCountdown(w5.resetsAt);
+      if (ww) document.getElementById('gem-wk-reset').textContent = formatCountdown(ww.resetsAt);
+      if (tp5) {
+        const tpWkExhausted = tpw && tpw.remainingPercent <= 0.1;
+        document.getElementById('tp-5h-reset').textContent = tpWkExhausted
+          ? `Bloqué par limite 7j (${formatCountdown(tpw.resetsAt)})`
+          : formatCountdown(tp5.resetsAt);
+      }
+      if (tpw) document.getElementById('tp-wk-reset').textContent = formatCountdown(tpw.resetsAt);
+      if (c5) document.getElementById('claude-5h-reset').textContent = formatCountdown(c5.resetsAt);
+      if (cw) document.getElementById('claude-wk-reset').textContent = formatCountdown(cw.resetsAt);
+    }
+
+    async function fetchWithTimeout(url, timeoutMs = 2500) {
+      const ctrl = new AbortController();
+      const id = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } finally {
+        clearTimeout(id);
+      }
+    }
+
+    async function fetchLiveQuota(manual = false) {
+      const refreshIcon = document.getElementById('refresh-icon');
+      const connLabel = document.getElementById('conn-label');
+      if (refreshIcon && manual) refreshIcon.classList.add('animate-spin');
+
+      try {
+        try {
+          const localData = await fetchWithTimeout(`${LOCAL_API}?refresh=${manual ? 1 : 0}&t=${Date.now()}`, 2000);
+          if (localData && localData.windows) {
+            localStorage.setItem(CACHE_KEY, JSON.stringify(localData));
+            renderUI(localData);
+            connLabel.textContent = 'Gemini & Claude • En direct (Mac)';
+            return;
+          }
+        } catch (_) {}
+
+        let snapshot = null;
+        const [rawRes, relRes] = await Promise.allSettled([
+          fetchWithTimeout(`${GITHUB_RAW_JSON}?t=${Date.now()}`, 3000),
+          fetchWithTimeout(`./quota-live.json?t=${Date.now()}`, 2200)
+        ]);
+
+        if (rawRes.status === 'fulfilled' && rawRes.value?.windows) snapshot = rawRes.value;
+        if (relRes.status === 'fulfilled' && relRes.value?.windows) {
+          if (!snapshot || Date.parse(relRes.value.checkedAt) >= Date.parse(snapshot.checkedAt)) {
+            snapshot = relRes.value;
+          }
+        }
+
+        const tunnelUrl = snapshot?.tunnelUrl || currentData?.tunnelUrl;
+        if (tunnelUrl) {
+          try {
+            const tunnelData = await fetchWithTimeout(`${tunnelUrl.replace(/\/$/, '')}/api/quota?refresh=${manual ? 1 : 0}&t=${Date.now()}`, 3000);
+            if (tunnelData && tunnelData.windows) {
+              localStorage.setItem(CACHE_KEY, JSON.stringify(tunnelData));
+              renderUI(tunnelData);
+              connLabel.textContent = 'Gemini & Claude • En direct (4G/5G)';
+              return;
+            }
+          } catch (_) {}
+        }
+
+        if (snapshot && snapshot.windows) {
+          localStorage.setItem(CACHE_KEY, JSON.stringify(snapshot));
+          renderUI(snapshot);
+          connLabel.textContent = 'Gemini & Claude • Synchronisé Cloud';
+        }
+      } finally {
+        if (refreshIcon) setTimeout(() => refreshIcon.classList.remove('animate-spin'), 350);
+      }
+    }
+
+    function initPullToRefresh() {
+      const ptrContainer = document.getElementById('ptr-container');
+      const ptrSpinner = document.getElementById('ptr-spinner');
+      const ptrLabel = document.getElementById('ptr-label');
+      const THRESHOLD = 68;
+      const MAX_PULL = 115;
+      let startY = 0;
+      let currentPull = 0;
+      let isPulling = false;
+      let isRefreshing = false;
+
+      const onStart = (y) => {
+        if (isRefreshing || window.scrollY > 2) return;
+        startY = y;
+        currentPull = 0;
+        isPulling = true;
+      };
+
+      const onMove = (y, event) => {
+        if (!isPulling || isRefreshing) return;
+        const delta = y - startY;
+        if (delta <= 0 || window.scrollY > 2) {
+          if (currentPull > 0) {
+            ptrContainer.style.height = '0px';
+            ptrContainer.style.opacity = '0';
+            currentPull = 0;
+          }
+          return;
+        }
+        currentPull = Math.min(MAX_PULL, Math.pow(delta, 0.82) * 1.6);
+        if (currentPull > 6 && event && event.cancelable) event.preventDefault();
+        ptrContainer.classList.add('dragging');
+        ptrContainer.style.height = `${currentPull}px`;
+        ptrContainer.style.opacity = String(Math.min(1, currentPull / (THRESHOLD * 0.85)));
+        ptrSpinner.style.transform = currentPull >= THRESHOLD ? 'rotate(180deg)' : 'rotate(0deg)';
+        ptrLabel.textContent = currentPull >= THRESHOLD ? 'Relâcher pour actualiser' : 'Tirer pour actualiser';
+      };
+
+      const onEnd = async () => {
+        if (!isPulling || isRefreshing) return;
+        isPulling = false;
+        ptrContainer.classList.remove('dragging');
+        if (currentPull >= THRESHOLD) {
+          isRefreshing = true;
+          ptrContainer.style.height = '50px';
+          ptrContainer.style.opacity = '1';
+          ptrLabel.textContent = 'Actualisation...';
+          await fetchLiveQuota(true);
+          ptrLabel.textContent = 'À jour ✓';
+          setTimeout(() => {
+            ptrContainer.style.height = '0px';
+            ptrContainer.style.opacity = '0';
+            isRefreshing = false;
+          }, 400);
+        } else {
+          ptrContainer.style.height = '0px';
+          ptrContainer.style.opacity = '0';
+        }
+        currentPull = 0;
+      };
+
+      window.addEventListener('touchstart', (e) => { if (e.touches.length === 1) onStart(e.touches[0].clientY); }, { passive: true });
+      window.addEventListener('touchmove', (e) => { if (e.touches.length === 1) onMove(e.touches[0].clientY, e); }, { passive: false });
+      window.addEventListener('touchend', onEnd, { passive: true });
+      window.addEventListener('touchcancel', onEnd, { passive: true });
+    }
+
+    try {
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (cached) renderUI(JSON.parse(cached));
+    } catch (_) {}
+
+    initPullToRefresh();
+    fetchLiveQuota(false);
+    setInterval(updateTimers, 1000);
+    setInterval(() => {
+      if (document.visibilityState === 'visible') fetchLiveQuota(false);
+    }, 25000);
+  </script>
+</body>
+</html>

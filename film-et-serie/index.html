@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CinePreload" />
+  <title>CinePreload · Netflix Edition (Stremio + TorBox)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=2" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Bebas Neue', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            netflix: {
+              red: '#E50914',
+              hover: '#F40612',
+              dark: '#0B0B0B',
+              card: '#181818',
+              surface: '#141414',
+              muted: '#808080'
+            },
+            stremio: {
+              500: '#E50914',
+              600: '#B81D24',
+              400: '#F40612'
+            },
+            torbox: {
+              500: '#10B981',
+              400: '#34D399'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    body {
+      background-color: #0b0b0b;
+      color: #F3F4F6;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overscroll-behavior-y: none;
+    }
+    .netflix-glass {
+      background: rgba(20, 20, 20, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .netflix-header-gradient {
+      background: linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(11,11,11,0.78) 65%, rgba(11,11,11,0) 100%);
+    }
+    .netflix-hero-vignette {
+      background:
+        linear-gradient(180deg, rgba(11,11,11,0.65) 0%, rgba(11,11,11,0.15) 35%, rgba(11,11,11,0.88) 80%, #0b0b0b 100%),
+        linear-gradient(90deg, rgba(11,11,11,0.92) 0%, rgba(11,11,11,0.4) 55%, rgba(11,11,11,0.15) 100%);
+    }
+    .netflix-card {
+      background: #181818;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    @media (hover: hover) {
+      .netflix-card:hover {
+        transform: translateY(-4px) scale(1.02);
+        border-color: rgba(229, 9, 20, 0.55);
+        box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.85), 0 0 20px -4px rgba(229, 9, 20, 0.25);
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0b0b; }
+    ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #E50914; }
+
+    /* Custom Range Slider for Mobile Volume */
+    input[type="range"].netflix-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: linear-gradient(90deg, rgba(229,9,20,0.45), rgba(255,255,255,0.14));
+      height: 8px;
+      border-radius: 999px;
+    }
+    input[type="range"].netflix-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #E50914;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 10px rgba(229,9,20,0.65);
+      cursor: pointer;
+    }
+    /* Designer Apple TV / Siri Remote Anodized Chassis */
+    .remote-chassis {
+      background: radial-gradient(120% 120% at 50% 0%, #26262a 0%, #141417 55%, #0c0c0e 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 24px 60px -12px rgba(0, 0, 0, 0.9),
+        inset 0 1px 1px rgba(255, 255, 255, 0.18),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.8);
+    }
+    .remote-ring {
+      background: radial-gradient(circle at 50% 35%, #232327 0%, #151518 70%, #101013 100%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.75),
+        inset 0 1px 1px rgba(255, 255, 255, 0.14);
+    }
+    .remote-btn-tactile {
+      background: linear-gradient(180deg, rgba(44, 44, 50, 0.92) 0%, rgba(24, 24, 28, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .remote-btn-tactile:hover {
+      background: linear-gradient(180deg, rgba(58, 58, 66, 0.96) 0%, rgba(32, 32, 38, 0.98) 100%);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    .remote-btn-tactile:active {
+      transform: scale(0.94);
+    }
+    .remote-btn-menu {
+      background: linear-gradient(135deg, #ffffff 0%, #e4e4e7 100%);
+      color: #09090b;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 8px 25px -4px rgba(255, 255, 255, 0.32),
+        inset 0 1px 1px rgba(255, 255, 255, 1);
+      transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .remote-btn-menu:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px -4px rgba(255, 255, 255, 0.45);
+    }
+    .remote-btn-menu:active {
+      transform: scale(0.95);
+    }
+    .remote-chassis-active {
+      border-color: rgba(229, 9, 20, 0.7) !important;
+      box-shadow:
+        0 28px 70px -10px rgba(0, 0, 0, 0.95),
+        0 0 38px -4px rgba(229, 9, 20, 0.38),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+    }
+    .wheel-host { container-type: size; }
+    .remote-wheel {
+      position: relative;
+      width: min(100cqw, 100cqh, 340px);
+      height: min(100cqw, 100cqh, 340px);
+      border-radius: 9999px;
+      background: radial-gradient(circle at 50% 35%, #2a2a2e 0%, #18181b 60%, #0f0f11 100%);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: inset 0 2px 2px rgba(255,255,255,0.08), inset 0 -10px 30px rgba(0,0,0,0.6), 0 18px 40px -12px rgba(0,0,0,0.9);
+      touch-action: manipulation;
+    }
+    .wheel-btn {
+      position: absolute;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem;
+      color: #f4f4f5; font-size: 0.72rem; font-weight: 800;
+      border-radius: 9999px;
+      transition: background 0.15s, transform 0.1s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .wheel-btn:active { background: rgba(255,255,255,0.08); transform: scale(0.94); }
+    .wheel-top    { top: 3%;    left: 30%; width: 40%; height: 26%; }
+    .wheel-bottom { bottom: 3%; left: 30%; width: 40%; height: 26%; }
+    .wheel-left   { left: 3%;   top: 30%;  width: 26%; height: 40%; }
+    .wheel-right  { right: 3%;  top: 30%;  width: 26%; height: 40%; }
+    .wheel-center {
+      position: absolute; left: 50%; top: 50%;
+      width: 40%; height: 40%; transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem;
+      color: #fff; font-size: 0.7rem;
+      background: linear-gradient(to bottom, #ff1f2a, #c90610);
+      border: 1px solid rgba(255,255,255,0.25);
+      box-shadow: 0 10px 30px -6px rgba(229,9,20,0.6), inset 0 1px 1px rgba(255,255,255,0.3);
+      transition: transform 0.1s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .wheel-center #btnMainPlayPauseIcon { font-size: 1.9rem; }
+    .wheel-center:active { transform: translate(-50%, -50%) scale(0.94); }
+    body.remote-lock {
+      overflow: hidden !important;
+      height: 100dvh !important;
+    }
+    .safe-pb {
+      padding-bottom: calc(5.5rem + var(--safe-bottom));
+    }
+    @media (min-width: 768px) {
+      .safe-pb {
+        padding-bottom: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#E50914]/40 selection:text-white safe-pb">
+
+  <!-- Top Netflix Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-[#0b0b0b]/90 backdrop-blur-xl border-b border-white/[0.07]" style="padding-top: var(--safe-top);">
+    <div class="w-full px-3.5 sm:px-8 xl:px-14 py-2.5 sm:py-3">
+      <!-- Row 1: Brand + Status + Quick TV Power -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Iconic Netflix-style N / C Badge -->
+          <div onclick="mobileShowSection('home')" class="cursor-pointer w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#E50914] flex items-center justify-center shadow-lg shadow-[#E50914]/30 shrink-0 select-none">
+            <span class="font-display text-2xl sm:text-3xl tracking-tighter text-white leading-none pt-0.5">C</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 onclick="mobileShowSection('home')" class="cursor-pointer font-display text-2xl sm:text-3xl tracking-wider text-[#E50914] leading-none">CINEPRELOAD</h1>
+              <span class="hidden sm:inline-flex text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-white/10 text-zinc-300 border border-white/10">Stremio 5</span>
+              <span class="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">⚡ TorBox</span>
+            </div>
+            <p class="text-[11px] text-zinc-400 truncate max-w-[190px] sm:max-w-md" id="accountStatusText">Synchronisation Stremio & TorBox...</p>
+          </div>
+        </div>
+
+        <!-- Right Quick Controls (Mobile & Desktop) -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Connection Status Pill -->
+          <button onclick="endpointResolved=false; resolveBackendEndpoint().then(()=>refreshStatus(true))" id="daemonBadge" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-white/10 text-[11px] transition active:scale-95" title="Toucher pour rafraîchir la connexion au Mac mini">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" id="daemonDot"></span>
+            <span id="daemonText" class="hidden sm:inline text-zinc-200 font-medium">Connexion...</span>
+            <span class="text-[10px] font-mono text-zinc-400"><span id="diskFreeText">-- Go</span></span>
+          </button>
+
+          <!-- Desktop Folder Button -->
+          <button onclick="openPreloadFolder()" id="btnOpenFolder" class="hidden lg:flex px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-xs font-medium text-zinc-200 items-center gap-1.5 transition">
+            <span>📂</span> Finder
+          </button>
+
+          <!-- Dedicated Menu TV Button in Header -->
+          <button onclick="openStremioMenu()" class="px-2.5 sm:px-3 py-1.5 rounded-lg remote-btn-menu text-[11px] sm:text-xs font-extrabold flex items-center gap-1" title="Ouvrir le Menu Principal Stremio sur la TV">
+            <span>🏠</span>
+            <span class="hidden sm:inline">Menu TV</span>
+          </button>
+
+          <!-- Quick TV ON -->
+          <button onclick="launchStremioApp()" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-[#E50914] hover:bg-[#F40612] active:scale-95 text-[11px] sm:text-xs font-bold text-white shadow-md shadow-[#E50914]/25 flex items-center gap-1 transition" title="Allumer la TV Samsung et lancer Stremio en plein écran">
+            <span>📺</span>
+            <span class="hidden xs:inline sm:inline">TV ON</span>
+          </button>
+
+          <!-- Quick TV OFF -->
+          <button onclick="closeStremioAndTurnOffTv()" id="btnCloseStremioTvOff" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-rose-950/80 active:scale-95 text-[11px] sm:text-xs font-semibold text-zinc-200 hover:text-rose-200 border border-white/15 flex items-center gap-1 transition" title="Quitter Stremio et éteindre la TV Samsung">
+            <span>🌙</span>
+            <span class="hidden sm:inline">Éteindre</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Netflix Category Pills + Search Bar -->
+      <div class="mt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <!-- Category Pills (Netflix iOS style) -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button onclick="switchTab('library')" id="tab-library" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-[#E50914] text-white shadow-sm">
+            Ma Liste (<span id="libCount">0</span>)
+          </button>
+          <button onclick="switchTab('movies')" id="tab-movies" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-zinc-900 text-zinc-300 border border-white/15 hover:text-white">
+            Films
+          </button>
+          <button onclick="switchTab('series')" id="tab-series" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-zinc-900 text-zinc-300 border border-white/15 hover:text-white">
+            Séries TV
+          </button>
+          <button onclick="toggleRemotePanel()" id="pill-remote" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-zinc-900 text-zinc-300 border border-white/15 hover:text-white flex items-center gap-1">
+            <span>🎛️</span> Télécommande
+          </button>
+          <button onclick="scrollToDownloads()" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-zinc-900 text-zinc-300 border border-white/15 flex items-center gap-1.5">
+            <span>📥</span> Fichiers <span id="dlBadgeCount" class="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-[#E50914] text-white">0</span>
+          </button>
+        </div>
+
+        <!-- Search Input (16px font on mobile to prevent iOS Safari auto-zoom) -->
+        <div id="searchBarContainer" class="relative w-full sm:w-72 md:w-96">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Titres, films, séries (Dune, Kaamelott...)"
+            class="w-full pl-9 pr-20 py-2 sm:py-1.5 rounded-full bg-zinc-900/95 border border-white/15 text-base sm:text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#E50914] transition"
+            onkeydown="if(event.key==='Enter'){ this.blur(); triggerSearch(); }"
+          />
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 text-sm">🔍</span>
+          <button onclick="clearSearchInput()" id="btnClearSearch" class="hidden absolute right-16 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-zinc-700 text-zinc-300 text-[10px] flex items-center justify-center">✕</button>
+          <button onclick="triggerSearch()" class="absolute right-1.5 top-1/2 -translate-y-1/2 px-3 py-1 rounded-full bg-[#E50914] hover:bg-[#F40612] active:scale-95 text-[11px] font-bold text-white transition">
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Remote Warning Banner (Only visible if local daemon isn't reachable) -->
+  <div id="offlineBanner" class="hidden bg-amber-500/15 border-b border-amber-500/30 px-4 py-2.5">
+    <div class="w-full px-2 sm:px-8 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-200">
+      <div class="flex items-center gap-2">
+        <span>⚠️</span>
+        <span>Connexion au Mac mini en cours de resynchronisation (Tunnel HTTPS)...</span>
+      </div>
+      <button onclick="endpointResolved=false; resolveBackendEndpoint().then(()=>refreshStatus(true))" class="px-3 py-1 rounded-full bg-amber-500/25 hover:bg-amber-500/35 border border-amber-400/40 text-amber-100 font-semibold transition text-[11px]">
+        🔄 Reconnecter
+      </button>
+    </div>
+  </div>
+
+  <main class="w-full px-3.5 sm:px-8 xl:px-14 py-4 sm:py-6 space-y-6">
+
+    <!-- TÉLÉCOMMANDE PLEIN ÉCRAN FIXE (100% contenue sur l'écran sans scroll · Cachée de base · S'ouvre au lancement d'un film) -->
+    <section id="playbackRemoteSection" class="hidden fixed inset-0 z-50 bg-[#09090b]/98 backdrop-blur-2xl flex flex-col items-center justify-center overflow-hidden select-none" style="height: 100dvh; padding-top: max(0.5rem, var(--safe-top)); padding-bottom: max(0.5rem, var(--safe-bottom)); padding-left: 0.75rem; padding-right: 0.75rem;">
+      <!-- Subtle top ambient glow -->
+      <div class="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-32 bg-[#E50914]/25 blur-3xl rounded-full"></div>
+
+      <!-- Fixed Chassis Container: 100% height flex-col justify-between, max-w-md on mobile / max-w-2xl on desktop -->
+      <div id="remoteChassisBox" class="remote-chassis remote-chassis-active w-full max-w-md lg:max-w-3xl h-full max-h-[820px] rounded-3xl p-3 sm:p-5 flex flex-col justify-between gap-2 sm:gap-3 relative overflow-hidden">
+
+        <!-- 1. TOP HEADER BAR + NOW PLAYING STATUS + CLOSE/CATALOGUE -->
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10 shrink-0">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#E50914] to-[#99060d] shadow-md shadow-[#E50914]/30 border border-white/20 flex items-center justify-center text-base sm:text-lg shrink-0">
+              🎛️
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="relative flex h-2 w-2 shrink-0" id="remoteNowPlayingBanner">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E50914] opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-[#E50914]"></span>
+                </span>
+                <span id="remoteLiveStateLabel" class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-red-400 truncate">TÉLÉCOMMANDE TV SAMSUNG</span>
+              </div>
+              <p id="remoteNowPlayingMovie" class="text-xs sm:text-sm font-black text-white truncate">Prêt à contrôler Stremio</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="openCatalogMenuFromRemote()" class="px-2.5 sm:px-3 py-2 rounded-xl remote-btn-tactile text-[11px] sm:text-xs font-bold text-white flex items-center gap-1" title="Choisir une autre version ou épisode">
+              <span>🎬</span>
+              <span class="hidden xs:inline sm:inline">Versions</span>
+            </button>
+            <button onclick="hideRemotePanel()" class="px-3 py-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700 active:scale-95 border border-white/15 text-[11px] sm:text-xs font-extrabold text-zinc-200 flex items-center gap-1 transition" title="Revenir au catalogue de films">
+              <span>✕</span>
+              <span>Catalogue</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. DEDICATED PROMINENT MENU BAR (Well-placed right below header) -->
+        <div class="grid grid-cols-12 gap-2 shrink-0">
+          <button onclick="openStremioMenu()" class="col-span-7 py-2.5 sm:py-3 px-3 rounded-2xl remote-btn-menu text-xs sm:text-sm font-black tracking-tight flex items-center justify-center gap-2 shadow-xl">
+            <span class="text-base leading-none">🏠</span>
+            <span>MENU TV (Stremio)</span>
+          </button>
+          <button onclick="playerControl('back')" class="col-span-3 py-2.5 sm:py-3 px-2 rounded-2xl remote-btn-tactile text-xs font-bold text-zinc-100 flex items-center justify-center gap-1">
+            <span>↩️</span>
+            <span>Retour</span>
+          </button>
+          <button onclick="playerControl('fullscreen')" class="col-span-2 py-2.5 sm:py-3 px-2 rounded-2xl remote-btn-tactile text-xs font-bold text-zinc-100 flex items-center justify-center" title="Plein écran TV">
+            <span>⛶</span>
+          </button>
+        </div>
+
+        <!-- 3. MAIN TRANSPORT PAD: Apple-TV-style click wheel that scales to the available height + jump row -->
+        <div class="remote-ring rounded-2xl p-3 sm:p-4 flex-1 min-h-0 flex flex-col gap-3">
+          <div class="wheel-host flex-1 min-h-0 flex items-center justify-center">
+            <div class="remote-wheel">
+              <button onclick="playerControl('subtitles')" class="wheel-btn wheel-top" title="Sous-titres">
+                <span class="text-lg leading-none">💬</span><span>Sous-titres</span>
+              </button>
+              <button onclick="playerControl('seek_back_10')" class="wheel-btn wheel-left" title="Reculer 15 s">
+                <span class="text-2xl leading-none">⏪</span><span class="font-mono">-15s</span>
+              </button>
+              <button onclick="playerControl('seek_fwd_10')" class="wheel-btn wheel-right" title="Avancer 15 s">
+                <span class="text-2xl leading-none">⏩</span><span class="font-mono">+15s</span>
+              </button>
+              <button onclick="playerControl('audio_track')" class="wheel-btn wheel-bottom" title="Piste audio VF/VO">
+                <span class="text-lg leading-none">🗣️</span><span>Audio VF/VO</span>
+              </button>
+              <button onclick="playerControl('toggle_pause')" id="btnMainPlayPause" class="wheel-center" title="Lecture / Pause">
+                <span class="leading-none drop-shadow" id="btnMainPlayPauseIcon">⏯️</span>
+                <span class="font-black uppercase tracking-wider" id="btnMainPlayPauseText">Pause</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Time-jump row: -1m | -30s | +30s | +1m -->
+          <div class="grid grid-cols-4 gap-2 shrink-0">
+            <button onclick="playerControl('seek_back_60')" class="h-11 rounded-xl remote-btn-tactile text-zinc-100 text-xs font-mono font-bold flex items-center justify-center gap-1">⏮ -1m</button>
+            <button onclick="playerControl('seek_back_30')" class="h-11 rounded-xl remote-btn-tactile text-zinc-100 text-xs font-mono font-bold flex items-center justify-center gap-1">⏪ -30s</button>
+            <button onclick="playerControl('seek_fwd_30')" class="h-11 rounded-xl remote-btn-tactile text-zinc-100 text-xs font-mono font-bold flex items-center justify-center gap-1">+30s ⏩</button>
+            <button onclick="playerControl('seek_fwd_60')" class="h-11 rounded-xl remote-btn-tactile text-zinc-100 text-xs font-mono font-bold flex items-center justify-center gap-1">+1m ⏭</button>
+          </div>
+        </div>
+
+        <!-- 4. SOUND & AUDIO OUTPUT CONSOLE (Compact & 1-Thumb Accessible) -->
+        <div class="remote-ring rounded-2xl p-2.5 sm:p-4 flex flex-col justify-between gap-2 shrink-0">
+          <!-- Volume Header + Active Speaker Badge -->
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-300 flex items-center gap-1">
+              <span>🔊</span> Son & Enceintes
+            </span>
+            <span id="audioDeviceBadge" class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 truncate max-w-[170px]">
+              TV / Mac mini
+            </span>
+          </div>
+
+          <!-- Volume Rocker: Vol - | Muet | Vol + -->
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="volumeControl('down')" class="h-11 sm:h-12 rounded-xl remote-btn-tactile text-white font-extrabold text-xs flex items-center justify-center gap-1.5">
+              <span class="text-base leading-none">🔉</span>
+              <span>Vol −</span>
+            </button>
+            <button onclick="volumeControl('mute')" id="btnMuteAudio" class="h-11 sm:h-12 rounded-xl remote-btn-tactile text-zinc-200 font-bold text-xs flex items-center justify-center gap-1.5">
+              <span class="text-base leading-none" id="btnMuteIcon">🔇</span>
+              <span id="btnMuteText">Muet</span>
+            </button>
+            <button onclick="volumeControl('up')" class="h-11 sm:h-12 rounded-xl bg-gradient-to-b from-[#ff1f2a] to-[#c90610] active:scale-95 border border-white/20 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-[#E50914]/30">
+              <span class="text-base leading-none">🔊</span>
+              <span>Vol +</span>
+            </button>
+          </div>
+
+          <!-- Volume Slider -->
+          <div class="rounded-xl bg-black/45 border border-white/10 px-3 py-1.5 flex items-center gap-2.5">
+            <span class="text-xs text-zinc-400">🔈</span>
+            <input
+              type="range"
+              id="volumeSlider"
+              min="0"
+              max="100"
+              value="50"
+              onchange="volumeControl('set', this.value)"
+              oninput="document.getElementById('volumeLevelText').textContent = this.value + '%'"
+              class="w-full netflix-slider cursor-pointer"
+            />
+            <span id="volumeLevelText" class="text-xs font-mono font-extrabold text-white w-10 text-right">50%</span>
+          </div>
+
+          <!-- Audio Output Switcher: TV / HomePod / AirPods -->
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="switchAudioOutput('tv')" id="btnAudioTv" class="py-2 px-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 active:scale-95 border border-white/10 text-[11px] font-semibold text-zinc-300 flex items-center justify-center gap-1 transition">
+              <span>📺</span> TV / Mac
+            </button>
+            <button onclick="switchAudioOutput('homepod')" id="btnAudioHomepod" class="py-2 px-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 active:scale-95 border border-white/10 text-[11px] font-semibold text-zinc-300 flex items-center justify-center gap-1 transition">
+              <span>🔊</span> HomePod
+            </button>
+            <button onclick="switchAudioOutput('airpods')" id="btnAudioAirpods" class="py-2 px-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 active:scale-95 border border-white/10 text-[11px] font-semibold text-zinc-300 flex items-center justify-center gap-1 transition">
+              <span>🎧</span> AirPods
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. FOOTER BAR: TV Power ON / OFF & Back to Catalogue -->
+        <div class="grid grid-cols-2 gap-2 shrink-0">
+          <button onclick="launchStremioApp()" class="py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-95 border border-emerald-500/30 text-[11px] font-bold text-emerald-300 flex items-center justify-center gap-1.5 transition">
+            <span>📺</span> Allumer TV & Stremio
+          </button>
+          <button onclick="closeStremioAndTurnOffTv()" class="py-2 px-3 rounded-xl bg-rose-950/70 hover:bg-rose-900/80 active:scale-95 border border-rose-500/35 text-[11px] font-bold text-rose-200 flex items-center justify-center gap-1.5 transition">
+            <span>🌙</span> Fermer & Éteindre TV
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NETFLIX HERO BILLBOARD (Featured Movie / Now Playing on TV) -->
+    <section id="heroBillboard" class="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-[#141414] min-h-[360px] sm:min-h-[460px] xl:min-h-[540px] flex items-end">
+      <!-- Backdrop Image -->
+      <img
+        id="heroBackdrop"
+        src="https://images.metahub.space/background/medium/tt15239678/img"
+        onerror="this.src='assets/icon.svg'"
+        alt="Featured"
+        class="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-all duration-700 opacity-65"
+      />
+      <div class="absolute inset-0 netflix-hero-vignette"></div>
+
+      <!-- Hero Content -->
+      <div class="relative z-10 w-full p-4 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+        <div class="space-y-2.5 max-w-2xl">
+          <!-- Netflix N Series / Film Tag -->
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-[0.2em] uppercase text-zinc-200">
+              <span class="font-display text-lg text-[#E50914] leading-none">N</span>
+              <span id="heroTypeLabel">FILM À LA UNE</span>
+            </span>
+            <span id="stremioLiveBadge" class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-zinc-900/90 text-zinc-400 border border-white/10">Stremio arrêté</span>
+            <span id="playbackStateBadge" class="hidden text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#E50914]/25 text-red-300 border border-[#E50914]/50">▶️ En lecture</span>
+          </div>
+
+          <!-- Big Title -->
+          <h2 id="heroTitle" class="font-display text-4xl sm:text-6xl tracking-wide text-white leading-none drop-shadow-lg line-clamp-2">
+            DUNE : DEUXIÈME PARTIE
+          </h2>
+
+          <!-- Netflix Match & Quality Metadata Row -->
+          <div class="flex items-center gap-2.5 flex-wrap text-xs font-semibold">
+            <span class="text-emerald-400 font-bold">Recommandé à 99%</span>
+            <span id="heroYear" class="text-zinc-300">2024</span>
+            <span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-white/15 text-white border border-white/20">4K HDR</span>
+            <span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">⚡ TorBox VF / MULTI</span>
+          </div>
+
+          <p id="nowPlayingTitle" class="text-xs sm:text-sm text-zinc-300 line-clamp-2 max-w-xl">
+            Lance directement ton film sur la TV Samsung ou précharge-le à vitesse maximale sur le Mac mini.
+          </p>
+
+          <!-- Netflix Action Buttons Row (Thumb-optimized for Mobile) -->
+          <div class="pt-1.5 flex items-center gap-2.5 flex-wrap">
+            <button id="heroBtnPlay" onclick="triggerHeroPlay()" class="flex-1 sm:flex-initial justify-center px-5 py-3 sm:py-2.5 rounded-lg bg-white hover:bg-zinc-200 active:scale-95 text-black font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-lg transition">
+              <span class="text-base leading-none">▶</span>
+              <span>Lecture TV</span>
+            </button>
+
+            <button id="heroBtnPreload" onclick="triggerHeroPreload()" class="flex-1 sm:flex-initial justify-center px-4 py-3 sm:py-2.5 rounded-lg bg-[#E50914] hover:bg-[#F40612] active:scale-95 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-[#E50914]/30 transition">
+              <span>⚡</span>
+              <span>Précharger</span>
+            </button>
+
+            <button id="heroBtnStreams" onclick="triggerHeroStreams()" class="w-full sm:w-auto justify-center px-4 py-2.5 rounded-lg bg-zinc-800/90 hover:bg-zinc-700/90 active:scale-95 text-white font-semibold text-xs sm:text-sm border border-white/15 flex items-center gap-2 transition">
+              <span>ⓘ</span>
+              <span>Versions & Épisodes</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mini Quick-Remote Pill on Hero (Hidden by default, shown only when a movie is playing) -->
+        <div id="heroMiniRemoteCard" class="hidden flex-col gap-2.5 remote-chassis remote-chassis-active p-4 rounded-2xl min-w-[260px]">
+          <div class="flex items-center justify-between text-[11px] text-zinc-400">
+            <span class="font-extrabold text-white uppercase tracking-wider flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#E50914] animate-pulse"></span>
+              Télécommande Salon
+            </span>
+            <span id="heroAudioMini" class="font-mono text-emerald-400 truncate max-w-[110px]">TV / Mac</span>
+          </div>
+          <!-- Dedicated Menu Button on Hero Mini-Remote -->
+          <button onclick="openStremioMenu()" class="w-full py-2 px-3 rounded-xl remote-btn-menu text-xs font-extrabold flex items-center justify-center gap-2">
+            <span>🏠</span> Menu Principal TV & Catalogue
+          </button>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="playerControl('seek_back_10')" class="py-2 rounded-xl remote-btn-tactile text-xs font-mono font-bold text-white">-15s</button>
+            <button onclick="playerControl('toggle_pause')" class="py-2 rounded-xl bg-[#E50914] hover:bg-[#F40612] text-xs font-bold text-white shadow shadow-[#E50914]/40">⏯ Pause</button>
+            <button onclick="playerControl('seek_fwd_10')" class="py-2 rounded-xl remote-btn-tactile text-xs font-mono font-bold text-white">+15s</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Downloads & Preloaded Files Section (Netflix "Mes Téléchargements" style) -->
+    <section id="downloadsSection" class="netflix-glass rounded-2xl sm:rounded-3xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-1 h-5 rounded-full bg-[#E50914]"></span>
+          <h2 class="text-sm sm:text-base font-extrabold text-white tracking-tight">
+            Mes Téléchargements & Films Prêts sur le Mac mini
+          </h2>
+        </div>
+        <button onclick="refreshStatus(true)" class="text-xs px-3 py-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 active:scale-95 border border-white/10 text-zinc-300 transition flex items-center gap-1.5">
+          <span>🔄</span> Actualiser
+        </button>
+      </div>
+
+      <!-- Active / Recent Queue -->
+      <div id="downloadsList" class="space-y-2.5"></div>
+
+      <!-- Local Disk Files in ~/Movies/Stremio-Preload -->
+      <div id="localFilesContainer" class="pt-3 border-t border-white/10 hidden">
+        <h3 class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2.5">Prêts à regarder hors-ligne (~/Movies/Stremio-Preload)</h3>
+        <div id="localFilesList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- Main Media Grid Section -->
+    <section id="catalogSection" class="space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-1 h-5 rounded-full bg-[#E50914]"></span>
+          <h2 id="catalogSectionTitle" class="text-base sm:text-lg font-extrabold text-white tracking-tight">
+            Ma Liste Stremio
+          </h2>
+        </div>
+        <span class="text-[11px] text-zinc-400 hidden sm:inline">Toucher une affiche pour choisir la version ou lancer sur la TV</span>
+      </div>
+
+      <!-- Poster Grid (2 cols on phone, 3 on small tablet, 4 on tablet, 6 on desktop) -->
+      <div id="mediaGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4"></div>
+    </section>
+
+    <!-- Compact Technical Status Strip at Bottom -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-2.5 pt-2">
+      <div class="rounded-xl bg-[#141414] border border-white/[0.06] p-3 flex items-center justify-between">
+        <div class="min-w-0">
+          <p class="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Compte Stremio</p>
+          <p class="text-xs font-bold text-zinc-200 mt-0.5 truncate" id="kpiAccount">Compte de Thomas</p>
+        </div>
+        <span class="text-sm shrink-0">🔐</span>
+      </div>
+
+      <div class="rounded-xl bg-[#141414] border border-white/[0.06] p-3 flex items-center justify-between">
+        <div class="min-w-0">
+          <p class="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Plugins Debrid</p>
+          <p class="text-xs font-bold text-emerald-400 mt-0.5 truncate" id="kpiAddons">StreamFusion + Lumio</p>
+        </div>
+        <span class="text-sm shrink-0">⚡</span>
+      </div>
+
+      <div class="rounded-xl bg-[#141414] border border-white/[0.06] p-3 flex items-center justify-between">
+        <div class="min-w-0">
+          <p class="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Disque Mac mini</p>
+          <p class="text-xs font-bold text-zinc-200 mt-0.5 truncate"><span id="kpiPreloadedCount">0</span> film(s) · <span id="kpiPreloadedSize">0 Go</span></p>
+        </div>
+        <span class="text-sm shrink-0">💾</span>
+      </div>
+
+      <div class="rounded-xl bg-[#141414] border border-white/[0.06] p-3 flex items-center justify-between">
+        <div class="min-w-0">
+          <p class="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Statut Fibre / CDN</p>
+          <p class="text-xs font-bold text-zinc-200 mt-0.5 truncate" id="kpiActiveDl">Aucun transfert</p>
+          <p class="text-[10px] text-emerald-400 font-mono truncate" id="kpiActiveSpeed">Prêt (TorBox CDN)</p>
+        </div>
+        <span class="text-sm shrink-0">🚀</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE FLOATING MINI-REMOTE BAR + BOTTOM NAVIGATION (Phone Only < md) -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0b0b0b]/95 backdrop-blur-2xl border-t border-white/10" style="padding-bottom: var(--safe-bottom);">
+    <!-- Mini Remote Strip (Hidden by default · Shown automatically when a film is playing) -->
+    <div id="mobileMiniRemoteStrip" class="hidden px-2.5 py-1.5 bg-[#141414] border-b border-[#E50914]/40 flex items-center justify-between gap-1.5">
+      <!-- Dedicated Menu Button on Mobile Mini-Bar -->
+      <button onclick="openStremioMenu()" class="px-2.5 py-1.5 rounded-lg bg-white text-black active:scale-90 text-[11px] font-black flex items-center gap-1 shrink-0 shadow">
+        <span>🏠</span> Menu TV
+      </button>
+      <div onclick="mobileShowSection('remote')" class="flex items-center gap-1.5 min-w-0 flex-1 cursor-pointer px-1">
+        <span class="w-2 h-2 rounded-full bg-[#E50914] shrink-0"></span>
+        <span id="mobileMiniStatus" class="text-[11px] font-semibold text-zinc-200 truncate">Télécommande</span>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="playerControl('seek_back_10')" class="px-2 py-1 rounded-md bg-zinc-800 active:scale-90 text-[11px] font-mono font-bold text-zinc-200">-15s</button>
+        <button onclick="playerControl('toggle_pause')" class="px-2.5 py-1 rounded-md bg-[#E50914] active:scale-90 text-[11px] font-bold text-white">⏯</button>
+        <button onclick="playerControl('seek_fwd_10')" class="px-2 py-1 rounded-md bg-zinc-800 active:scale-90 text-[11px] font-mono font-bold text-zinc-200">+15s</button>
+        <button onclick="volumeControl('down')" class="px-2 py-1 rounded-md bg-zinc-800 active:scale-90 text-[11px] text-zinc-200">🔉</button>
+        <button onclick="volumeControl('up')" class="px-2 py-1 rounded-md bg-zinc-800 active:scale-90 text-[11px] text-zinc-200">🔊</button>
+      </div>
+    </div>
+
+    <!-- Netflix iOS Bottom Tab Bar -->
+    <nav class="grid grid-cols-4 py-1.5 text-[10px] font-semibold text-zinc-400">
+      <button onclick="mobileShowSection('home')" id="bnav-home" class="flex flex-col items-center justify-center gap-0.5 py-1 text-white">
+        <span class="text-base leading-none">🏠</span>
+        <span>Accueil</span>
+      </button>
+      <button onclick="mobileShowSection('search')" id="bnav-search" class="flex flex-col items-center justify-center gap-0.5 py-1 hover:text-white">
+        <span class="text-base leading-none">🔍</span>
+        <span>Rechercher</span>
+      </button>
+      <button onclick="mobileShowSection('remote')" id="bnav-remote" class="flex flex-col items-center justify-center gap-0.5 py-1 hover:text-white">
+        <span class="text-base leading-none">🎛️</span>
+        <span>Télécommande</span>
+      </button>
+      <button onclick="mobileShowSection('downloads')" id="bnav-downloads" class="flex flex-col items-center justify-center gap-0.5 py-1 hover:text-white relative">
+        <span class="text-base leading-none">📥</span>
+        <span>Téléchargés</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Netflix-Style Bottom Sheet Modal for Stream Picker & Episode Selector -->
+  <div id="streamModal" onclick="if(event.target===this) closeStreamModal()" class="fixed inset-0 z-[60] hidden bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#181818] rounded-t-3xl sm:rounded-2xl max-w-3xl w-full max-h-[92dvh] sm:max-h-[88vh] flex flex-col overflow-hidden border-t sm:border border-white/15 shadow-2xl">
+      <!-- Mobile Drag Handle -->
+      <div class="sm:hidden pt-2.5 pb-1 flex justify-center bg-[#181818]" onclick="closeStreamModal()">
+        <div class="w-10 h-1 rounded-full bg-zinc-600"></div>
+      </div>
+
+      <!-- Modal Header -->
+      <div class="p-4 sm:p-5 border-b border-white/10 flex items-start justify-between gap-3.5 bg-[#181818]">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <img id="modalPoster" src="" alt="" class="w-14 h-20 object-cover rounded-lg border border-white/10 bg-zinc-900 shrink-0" />
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-display text-base text-[#E50914] leading-none">N</span>
+              <span id="modalTypeBadge" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#E50914]/20 text-red-300 border border-[#E50914]/40">FILM</span>
+              <span id="modalImdbId" class="text-xs font-mono text-zinc-400">tt0000000</span>
+            </div>
+            <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold text-white mt-1 truncate">Titre du film</h3>
+            <p id="modalSubtitle" class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Choisis la version à lancer sur la TV ou à précharger sur le Mac mini</p>
+          </div>
+        </div>
+        <button onclick="closeStreamModal()" class="w-8 h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center text-lg shrink-0">&times;</button>
+      </div>
+
+      <!-- Series Season / Episode Picker (Only for series, 16px on mobile to avoid iOS zoom) -->
+      <div id="seriesPickerBar" class="hidden px-4 sm:px-5 py-3 bg-[#141414] border-b border-white/10 flex flex-col sm:flex-row sm:items-center gap-2.5">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-[#E50914] shrink-0">Saison & Épisode :</span>
+          <select id="seasonSelect" onchange="onSeasonChange()" class="bg-zinc-900 border border-white/15 rounded-lg px-3 py-2 text-base sm:text-xs text-white font-semibold focus:outline-none focus:border-[#E50914]"></select>
+        </div>
+        <select id="episodeSelect" onchange="loadStreamsForSelectedEpisode()" class="bg-zinc-900 border border-white/15 rounded-lg px-3 py-2 text-base sm:text-xs text-white flex-1 focus:outline-none focus:border-[#E50914]"></select>
+      </div>
+
+      <!-- Streams List -->
+      <div id="modalStreamsList" class="p-4 sm:p-5 overflow-y-auto space-y-2.5 flex-1"></div>
+
+      <!-- Modal Footer -->
+      <div class="p-3.5 sm:p-4 border-t border-white/10 bg-[#141414] flex items-center justify-between gap-2 text-xs text-zinc-400" style="padding-bottom: max(0.875rem, var(--safe-bottom));">
+        <span class="truncate">💡 <strong class="text-emerald-400">⚡ Instant TorBox</strong> = Débit max fibre sans attente</span>
+        <button onclick="closeStreamModal()" class="px-4 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-semibold shrink-0">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Positioned cleanly above mobile bottom bar & full-screen remote) -->
+  <div id="toast" class="fixed bottom-16 md:bottom-6 left-4 right-4 md:left-auto md:right-6 z-[65] hidden netflix-glass px-4 py-2.5 rounded-xl border border-[#E50914]/50 shadow-2xl flex items-center gap-3 text-xs font-medium text-white pointer-events-none">
+    <span id="toastIcon" class="text-base shrink-0">✅</span>
+    <span id="toastText" class="truncate">Action effectuée</span>
+  </div>
+
+  <script>
+    let API_BASE = (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')
+      ? ''
+      : (localStorage.getItem('cinepreload_last_endpoint') || 'http://127.0.0.1:8790');
+    let endpointResolved = false;
+    let consecutiveFailures = 0;
+
+    async function probeEndpoint(base, timeoutMs = 4500) {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const r = await fetch(`${base}/api/status`, {
+          signal: ctrl.signal,
+          cache: 'no-store'
+        });
+        clearTimeout(tid);
+        if (r.ok) {
+          const data = await r.json();
+          if (data && typeof data === 'object' && 'ok' in data) {
+            return base;
+          }
+        }
+      } catch (_) {
+        clearTimeout(tid);
+      }
+      throw new Error('Unreachable: ' + base);
+    }
+
+    async function resolveBackendEndpoint() {
+      if (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') {
+        API_BASE = '';
+        endpointResolved = true;
+        return;
+      }
+      if (window.location.hostname.endsWith('.trycloudflare.com')) {
+        API_BASE = window.location.origin;
+        localStorage.setItem('cinepreload_last_endpoint', API_BASE);
+        endpointResolved = true;
+        return;
+      }
+
+      const candidates = new Set();
+      const cachedEp = localStorage.getItem('cinepreload_last_endpoint');
+      if (cachedEp) {
+        if (window.location.protocol !== 'https:' || cachedEp.startsWith('https://')) {
+          candidates.add(cachedEp.replace(/\/$/, ''));
+        }
+      }
+
+      const addFromEp = (ep) => {
+        if (!ep || typeof ep !== 'object') return;
+        if (ep.tunnelUrl) candidates.add(ep.tunnelUrl.replace(/\/$/, ''));
+        if (ep.lanUrl && window.location.protocol !== 'https:') candidates.add(ep.lanUrl.replace(/\/$/, ''));
+        if (ep.localUrl && window.location.protocol !== 'https:') candidates.add(ep.localUrl.replace(/\/$/, ''));
+      };
+
+      await Promise.allSettled([
+        fetch(`https://api.github.com/repos/Mrthomaslef/allinone/contents/film-et-serie/endpoint.json?ref=main&t=${Date.now()}`, {
+          cache: 'no-store',
+          headers: { 'Accept': 'application/vnd.github.v3+json' }
+        }).then(async r => {
+          if (r.ok) {
+            const meta = await r.json();
+            if (meta && meta.content) {
+              const decoded = JSON.parse(atob(meta.content.replace(/\s/g, '')));
+              addFromEp(decoded);
+            }
+          }
+        }),
+        fetch(`https://raw.githubusercontent.com/Mrthomaslef/allinone/main/film-et-serie/endpoint.json?t=${Date.now()}`, { cache: 'no-store' })
+          .then(async r => { if (r.ok) addFromEp(await r.json()); }),
+        fetch(`endpoint.json?t=${Date.now()}`, { cache: 'no-store' })
+          .then(async r => { if (r.ok) addFromEp(await r.json()); })
+      ]);
+
+      if (window.location.protocol !== 'https:') {
+        candidates.add('http://127.0.0.1:8790');
+        candidates.add('http://192.168.1.111:8790');
+      }
+
+      const candidateList = [...candidates].filter(Boolean);
+      if (candidateList.length === 0) return;
+
+      try {
+        const winner = await Promise.any(candidateList.map(base => probeEndpoint(base, 5000)));
+        if (winner) {
+          API_BASE = winner;
+          localStorage.setItem('cinepreload_last_endpoint', winner);
+          endpointResolved = true;
+        }
+      } catch (_) {
+        endpointResolved = false;
+      }
+    }
+
+    let currentTab = 'library';
+    let appState = {
+      library: [],
+      downloads: [],
+      disk: { files: [] },
+      addons: []
+    };
+    let activeModalItem = null;
+    let activeSeriesMeta = null;
+    let featuredHeroItem = {
+      id: 'tt15239678',
+      name: 'Dune : Deuxième Partie',
+      type: 'movie',
+      poster: 'https://images.metahub.space/poster/medium/tt15239678/img',
+      releaseInfo: '2024'
+    };
+
+    function showToast(msg, icon = '✅') {
+      const t = document.getElementById('toast');
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastText').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3800);
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return '0 Mo';
+      const gb = bytes / (1024 ** 3);
+      if (gb >= 1) return gb.toFixed(2) + ' Go';
+      const mb = bytes / (1024 ** 2);
+      return mb.toFixed(0) + ' Mo';
+    }
+
+    function formatSpeed(bps) {
+      if (!bps || bps <= 0) return '0 Mo/s';
+      const mbps = bps / (1024 * 1024);
+      return mbps.toFixed(1) + ' Mo/s';
+    }
+
+    function formatEta(sec) {
+      if (!sec || sec <= 0) return '--';
+      if (sec < 60) return `${sec}s`;
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}m ${s}s`;
+    }
+
+    function updateHeroBillboard(item) {
+      if (!item) return;
+      const id = item.id || item._id || item.imdb_id || 'tt15239678';
+      const name = item.name || item.title || 'Sans titre';
+      const type = item.type || 'movie';
+      const poster = item.poster || `https://images.metahub.space/poster/medium/${id}/img`;
+      const bgUrl = `https://images.metahub.space/background/medium/${id}/img`;
+
+      featuredHeroItem = { id, name, type, poster, releaseInfo: item.releaseInfo || '2025' };
+
+      const heroImg = document.getElementById('heroBackdrop');
+      if (heroImg && heroImg.dataset.currentId !== id) {
+        heroImg.dataset.currentId = id;
+        heroImg.onerror = () => { heroImg.onerror = null; heroImg.src = poster; };
+        heroImg.src = bgUrl;
+      }
+      const titleEl = document.getElementById('heroTitle');
+      if (titleEl) titleEl.textContent = name;
+      const typeEl = document.getElementById('heroTypeLabel');
+      if (typeEl) typeEl.textContent = type === 'series' ? 'SÉRIE STREMIO À LA UNE' : 'FILM À LA UNE';
+      const yearEl = document.getElementById('heroYear');
+      if (yearEl) yearEl.textContent = item.releaseInfo || 'HD / 4K';
+    }
+
+    function triggerHeroPlay() {
+      const it = featuredHeroItem;
+      playOnTv(it.id, it.name, it.type, it.id);
+    }
+
+    function triggerHeroPreload() {
+      const it = featuredHeroItem;
+      if (it.type === 'series') {
+        openStreamSelector(it.id, it.name, it.poster, 'series');
+      } else {
+        quickPreload(it.id, it.name, it.poster, 'movie');
+      }
+    }
+
+    function triggerHeroStreams() {
+      const it = featuredHeroItem;
+      openStreamSelector(it.id, it.name, it.poster, it.type);
+    }
+
+    let remoteManuallyOpened = false;
+    let remoteDismissedForSession = 0;
+
+    function revealRemoteSpotlight() {
+      remoteManuallyOpened = true;
+      remoteDismissedForSession = 0;
+      const remoteSec = document.getElementById('playbackRemoteSection');
+      if (remoteSec) {
+        remoteSec.classList.remove('hidden');
+      }
+      document.body.classList.add('remote-lock');
+    }
+
+    function hideRemotePanel() {
+      remoteManuallyOpened = false;
+      const pb = appState.playback || {};
+      if (pb.startedAt) {
+        remoteDismissedForSession = pb.startedAt;
+      } else {
+        remoteDismissedForSession = -1;
+      }
+      document.getElementById('playbackRemoteSection')?.classList.add('hidden');
+      document.body.classList.remove('remote-lock');
+      const pill = document.getElementById('pill-remote');
+      if (pill) {
+        pill.className = 'shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-zinc-900 text-zinc-300 border border-white/15 hover:text-white flex items-center gap-1';
+      }
+    }
+
+    function mobileShowSection(sec) {
+      ['home', 'search', 'remote', 'downloads'].forEach(k => {
+        const btn = document.getElementById(`bnav-${k}`);
+        if (btn) {
+          btn.className = (k === sec)
+            ? 'flex flex-col items-center justify-center gap-0.5 py-1 text-[#E50914] font-bold'
+            : 'flex flex-col items-center justify-center gap-0.5 py-1 text-zinc-400 hover:text-white';
+        }
+      });
+
+      if (sec === 'remote') {
+        revealRemoteSpotlight();
+        return;
+      }
+
+      // Leaving the remote page: unlock screen & hide fixed remote overlay
+      hideRemotePanel();
+
+      if (sec === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (sec === 'search') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => document.getElementById('searchInput')?.focus(), 200);
+      } else if (sec === 'downloads') {
+        document.getElementById('downloadsSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function toggleRemotePanel() {
+      const remoteSec = document.getElementById('playbackRemoteSection');
+      if (remoteSec && !remoteSec.classList.contains('hidden')) {
+        hideRemotePanel();
+      } else {
+        revealRemoteSpotlight();
+      }
+    }
+
+    function scrollToDownloads() {
+      mobileShowSection('downloads');
+    }
+
+    function clearSearchInput() {
+      const inp = document.getElementById('searchInput');
+      if (inp) inp.value = '';
+      document.getElementById('btnClearSearch')?.classList.add('hidden');
+      switchTab(currentTab);
+    }
+
+    async function apiFetch(path, opts = {}) {
+      if (!endpointResolved) {
+        await resolveBackendEndpoint();
+      }
+      try {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 7000);
+        const res = await fetch(`${API_BASE}${path}`, { ...opts, signal: ctrl.signal, cache: 'no-store' });
+        clearTimeout(tid);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } catch (err) {
+        endpointResolved = false;
+        await resolveBackendEndpoint();
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 7000);
+        const res = await fetch(`${API_BASE}${path}`, { ...opts, signal: ctrl.signal, cache: 'no-store' });
+        clearTimeout(tid);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      }
+    }
+
+    async function refreshStatus(force = false) {
+      try {
+        const data = await apiFetch(`/api/status${force ? '?force=1' : ''}`);
+        consecutiveFailures = 0;
+        document.getElementById('offlineBanner').classList.add('hidden');
+        document.getElementById('daemonDot').className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+        const isTunnel = API_BASE.includes('trycloudflare.com');
+        document.getElementById('daemonText').textContent = isTunnel ? 'Mac mini (HTTPS)' : 'Mac mini';
+
+        if (data.tunnelUrl && data.tunnelUrl.startsWith('https://')) {
+          localStorage.setItem('cinepreload_last_endpoint', data.tunnelUrl.replace(/\/$/, ''));
+        }
+
+        appState = data;
+        if (data.account?.email) {
+          document.getElementById('kpiAccount').textContent = data.account.email;
+          document.getElementById('accountStatusText').textContent =
+            `${data.account.email} · ${data.addons?.length || 0} plugins actifs`;
+        }
+        if (data.disk) {
+          document.getElementById('diskFreeText').textContent = formatBytes(data.disk.freeBytes);
+          document.getElementById('kpiPreloadedCount').textContent = (data.disk.files || []).length;
+          document.getElementById('kpiPreloadedSize').textContent = formatBytes(data.disk.preloadedBytes);
+          const badge = document.getElementById('stremioLiveBadge');
+          if (badge) {
+            if (data.disk.stremioRunning) {
+              badge.className = 'text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5';
+              badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Stremio ouvert sur TV';
+            } else {
+              badge.className = 'text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-zinc-900/90 text-zinc-400 border border-white/10';
+              badge.textContent = 'Stremio arrêté';
+            }
+          }
+        }
+        document.getElementById('libCount').textContent = (data.library || []).length;
+
+        if ((data.library || []).length > 0 && featuredHeroItem.id === 'tt15239678') {
+          updateHeroBillboard(data.library[0]);
+        }
+
+        updatePlaybackAndAudioUI(data);
+        renderDownloadsAndFiles();
+        if (currentTab === 'library' && !document.getElementById('searchInput').value.trim()) {
+          renderMediaGrid(data.library || []);
+        }
+        if (force) showToast('Compte Stremio et bibliothèque synchronisés !');
+      } catch (err) {
+        consecutiveFailures++;
+        if (consecutiveFailures >= 2 || force) {
+          document.getElementById('offlineBanner').classList.remove('hidden');
+          document.getElementById('daemonDot').className = 'w-2 h-2 rounded-full bg-rose-500 shrink-0';
+          document.getElementById('daemonText').textContent = 'Hors-ligne';
+        }
+      }
+    }
+
+    function updatePlaybackAndAudioUI(data) {
+      const pb = data.playback || {};
+      const stremioRunning = !!(data.disk && data.disk.stremioRunning);
+      const isMoviePlaying = !!(pb.active && stremioRunning);
+
+      const stateBadge = document.getElementById('playbackStateBadge');
+      const nowPlayingEl = document.getElementById('nowPlayingTitle');
+      const playPauseIcon = document.getElementById('btnMainPlayPauseIcon');
+      const playPauseText = document.getElementById('btnMainPlayPauseText');
+      const mobileMini = document.getElementById('mobileMiniStatus');
+      const mobileMiniStrip = document.getElementById('mobileMiniRemoteStrip');
+      const remoteSec = document.getElementById('playbackRemoteSection');
+      const remoteMovieEl = document.getElementById('remoteNowPlayingMovie');
+      const remoteLiveLabel = document.getElementById('remoteLiveStateLabel');
+      const heroMiniCard = document.getElementById('heroMiniRemoteCard');
+      const pillRemote = document.getElementById('pill-remote');
+
+      if (isMoviePlaying) {
+        const sessionKey = pb.startedAt || 1;
+        const wasDismissed = (remoteDismissedForSession === sessionKey);
+
+        if (remoteSec) {
+          if (!wasDismissed || remoteManuallyOpened) {
+            remoteSec.classList.remove('hidden');
+            document.body.classList.add('remote-lock');
+          }
+        }
+        if (remoteMovieEl) {
+          remoteMovieEl.textContent = pb.title || 'Lecture en cours sur Stremio';
+        }
+        if (remoteLiveLabel) {
+          remoteLiveLabel.textContent = pb.paused
+            ? '⏸ EN PAUSE SUR LA TV SAMSUNG'
+            : '▶ EN LECTURE SUR LA TV SAMSUNG';
+        }
+        if (mobileMiniStrip) {
+          mobileMiniStrip.classList.remove('hidden');
+        }
+        if (heroMiniCard) {
+          heroMiniCard.className = 'hidden lg:flex flex-col gap-2.5 remote-chassis remote-chassis-active p-4 rounded-2xl min-w-[260px]';
+        }
+        if (pillRemote) {
+          pillRemote.className = 'shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition bg-[#E50914] text-white shadow-md shadow-[#E50914]/40 flex items-center gap-1.5 animate-pulse';
+        }
+
+        if (stateBadge) {
+          stateBadge.classList.remove('hidden');
+          if (pb.paused) {
+            stateBadge.className = 'text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40';
+            stateBadge.textContent = '⏸️ En pause';
+          } else {
+            stateBadge.className = 'text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#E50914]/25 text-red-300 border border-[#E50914]/50';
+            stateBadge.textContent = '▶️ En lecture';
+          }
+        }
+        if (nowPlayingEl) {
+          nowPlayingEl.innerHTML = pb.title
+            ? `En cours sur la TV : <strong class="text-white">${pb.title}</strong> · Appuie sur Télécommande pour ouvrir le contrôle plein écran.`
+            : `Stremio est en lecture sur la TV Samsung.`;
+        }
+        if (mobileMini) {
+          mobileMini.textContent = pb.title ? `📺 ${pb.title}` : '📺 En lecture sur la TV';
+        }
+        if (playPauseIcon && playPauseText) {
+          playPauseIcon.textContent = pb.paused ? '▶️' : '⏸️';
+          playPauseText.textContent = pb.paused ? 'Reprendre' : 'Pause';
+        }
+      } else {
+        if (remoteSec) {
+          if (remoteManuallyOpened) {
+            remoteSec.classList.remove('hidden');
+            document.body.classList.add('remote-lock');
+          } else {
+            remoteSec.classList.add('hidden');
+            document.body.classList.remove('remote-lock');
+          }
+        }
+        if (remoteMovieEl) {
+          remoteMovieEl.textContent = 'Prêt à contrôler Stremio';
+        }
+        if (remoteLiveLabel) {
+          remoteLiveLabel.textContent = 'TÉLÉCOMMANDE TV SAMSUNG';
+        }
+        if (mobileMiniStrip) {
+          mobileMiniStrip.classList.add('hidden');
+        }
+        if (heroMiniCard) {
+          heroMiniCard.className = 'hidden';
+        }
+        if (pillRemote) {
+          pillRemote.className = remoteManuallyOpened
+            ? 'shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-white text-black flex items-center gap-1'
+            : 'shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-zinc-900 text-zinc-300 border border-white/15 hover:text-white flex items-center gap-1';
+        }
+        if (stateBadge) stateBadge.classList.add('hidden');
+        if (nowPlayingEl) {
+          nowPlayingEl.textContent = 'Lance directement ton film sur la TV Samsung ou précharge-le à vitesse maximale sur le Mac mini.';
+        }
+        if (mobileMini) {
+          mobileMini.textContent = 'Télécommande TV Samsung';
+        }
+        if (playPauseIcon && playPauseText) {
+          playPauseIcon.textContent = '⏯️';
+          playPauseText.textContent = 'Pause';
+        }
+      }
+
+      const audio = data.audio || {};
+      if (typeof audio.level === 'number') {
+        const slider = document.getElementById('volumeSlider');
+        const lvlTxt = document.getElementById('volumeLevelText');
+        if (slider && document.activeElement !== slider) {
+          slider.value = audio.level;
+        }
+        if (lvlTxt) {
+          lvlTxt.textContent = audio.muted ? 'Muet' : `${audio.level}%`;
+        }
+      }
+      const devBadge = document.getElementById('audioDeviceBadge');
+      const heroAudio = document.getElementById('heroAudioMini');
+      if (devBadge && audio.device) {
+        devBadge.textContent = `🔊 ${audio.device}`;
+      }
+      if (heroAudio && audio.device) {
+        heroAudio.textContent = audio.device;
+      }
+      const muteBtn = document.getElementById('btnMuteAudio');
+      const muteIcon = document.getElementById('btnMuteIcon');
+      const muteTxt = document.getElementById('btnMuteText');
+      if (muteBtn && muteIcon && muteTxt) {
+        if (audio.muted) {
+          muteBtn.className = 'h-11 sm:h-12 rounded-xl bg-rose-500/25 hover:bg-rose-500/35 border border-rose-400/40 text-rose-200 font-bold text-xs flex items-center justify-center gap-1.5 transition';
+          muteIcon.textContent = '🔇';
+          muteTxt.textContent = 'Coupé';
+        } else {
+          muteBtn.className = 'h-11 sm:h-12 rounded-xl remote-btn-tactile text-zinc-200 font-bold text-xs flex items-center justify-center gap-1.5';
+          muteIcon.textContent = '🔇';
+          muteTxt.textContent = 'Muet';
+        }
+      }
+
+      const devLow = (audio.device || '').toLowerCase();
+      const setBtnActive = (id, active) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = active
+          ? 'py-2 px-1.5 rounded-xl bg-[#E50914]/25 border border-[#E50914] text-[11px] font-bold text-white flex items-center justify-center gap-1 transition'
+          : 'py-2 px-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-[11px] font-semibold text-zinc-300 flex items-center justify-center gap-1 transition';
+      };
+      setBtnActive('btnAudioTv', devLow.includes('samsung') || devLow.includes('mac') || devLow.includes('hdmi'));
+      setBtnActive('btnAudioHomepod', devLow.includes('homepod') || devLow.includes('salon'));
+      setBtnActive('btnAudioAirpods', devLow.includes('airpods'));
+    }
+
+    async function openStremioMenu() {
+      await playerControl('menu');
+    }
+
+    function openCatalogMenuFromRemote() {
+      const pb = appState.playback || {};
+      hideRemotePanel();
+      if (pb.imdbId && pb.title) {
+        const poster = `https://images.metahub.space/poster/medium/${pb.imdbId}/img`;
+        openStreamSelector(pb.imdbId, pb.title, poster, pb.type || 'movie');
+      } else {
+        document.getElementById('catalogSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('Catalogue ouvert', '🎬');
+      }
+    }
+
+    async function playerControl(action) {
+      try {
+        const res = await apiFetch('/api/player-control', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action })
+        });
+        if (res.ok) {
+          showToast(res.message || 'Commande envoyée à Stremio', '🎬');
+          refreshStatus(false);
+        } else {
+          showToast(res.error || 'Stremio ne répond pas', '⚠️');
+        }
+      } catch (e) {
+        showToast('Impossible de joindre le Mac mini.', '⚠️');
+      }
+    }
+
+    async function volumeControl(action, value = null) {
+      try {
+        const payload = { action };
+        if (value !== null) payload.value = parseInt(value, 10);
+        const res = await apiFetch('/api/volume', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          showToast(res.message || 'Volume modifié', '🔊');
+          updatePlaybackAndAudioUI({
+            playback: appState.playback,
+            disk: appState.disk,
+            audio: res
+          });
+        } else {
+          showToast(res.error || 'Erreur volume', '⚠️');
+        }
+      } catch (e) {
+        showToast('Impossible de modifier le volume.', '⚠️');
+      }
+    }
+
+    async function switchAudioOutput(target) {
+      const labels = { tv: 'TV Samsung / Mac mini', homepod: 'HomePod Salon', airpods: 'AirPods' };
+      showToast(`Bascule du son vers ${labels[target] || target}...`, '🔊');
+      try {
+        const res = await apiFetch('/api/audio-output', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ target })
+        });
+        if (res.ok) {
+          showToast(res.message || 'Sortie audio modifiée', '🔊');
+          refreshStatus(false);
+        }
+      } catch (e) {
+        showToast('Impossible de changer la sortie audio.', '⚠️');
+      }
+    }
+
+    function renderDownloadsAndFiles() {
+      const dls = appState.downloads || [];
+      const files = appState.disk?.files || [];
+      const activeDls = dls.filter(d => ['downloading', 'resolving', 'starting'].includes(d.status));
+
+      document.getElementById('dlBadgeCount').textContent = dls.length + files.length;
+
+      if (activeDls.length > 0) {
+        const totalSpeed = activeDls.reduce((acc, d) => acc + (d.speed_bps || 0), 0);
+        document.getElementById('kpiActiveDl').textContent = `${activeDls.length} téléchargement(s)`;
+        document.getElementById('kpiActiveSpeed').textContent = `⚡ ${formatSpeed(totalSpeed)}`;
+      } else {
+        document.getElementById('kpiActiveDl').textContent = 'Aucun transfert actif';
+        document.getElementById('kpiActiveSpeed').textContent = 'Prêt (TorBox CDN)';
+      }
+
+      const listEl = document.getElementById('downloadsList');
+      if (dls.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-xl bg-[#181818] border border-white/[0.06] p-4 text-center text-xs text-zinc-400">
+            Aucun téléchargement en file d'attente. Appuie sur <strong class="text-white">"⚡ Précharger"</strong> sur n'importe quel titre pour le stocker sur le Mac mini.
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = dls.map(d => {
+          const pct = d.progress || 0;
+          const isRunning = ['downloading', 'resolving', 'starting'].includes(d.status);
+          const isDone = d.status === 'completed';
+          const isPaused = d.status === 'paused' || d.status === 'interrupted';
+          const statusBadge = {
+            starting: '<span class="text-amber-300">Initialisation...</span>',
+            resolving: '<span class="text-amber-300">Résolution CDN TorBox...</span>',
+            downloading: `<span class="text-emerald-400 font-mono">⚡ ${formatSpeed(d.speed_bps)} · Reste ${formatEta(d.eta_seconds)}</span>`,
+            completed: '<span class="text-emerald-400 font-semibold">✓ Prêt sur le Mac mini</span>',
+            paused: '<span class="text-amber-400">⏸ En pause</span>',
+            interrupted: '<span class="text-amber-400">⏸ Interrompu (reprise dispo)</span>',
+            error: `<span class="text-rose-400">Erreur: ${d.error || 'Échec'}</span>`,
+            cancelled: '<span class="text-zinc-500">Annulé</span>'
+          }[d.status] || d.status;
+
+          return `
+            <div class="rounded-xl bg-[#181818] border border-white/10 p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0 w-full sm:w-auto flex-1">
+                <img src="${d.poster || 'assets/icon.svg'}" onerror="this.src='assets/icon.svg'" class="w-12 h-16 object-cover rounded-lg bg-zinc-900 shrink-0" />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <h4 class="text-xs sm:text-sm font-bold text-white truncate">${d.title}</h4>
+                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#E50914]/20 text-red-300">${d.quality || '1080p'}</span>
+                  </div>
+                  <div class="mt-2 flex items-center gap-2.5">
+                    <div class="flex-1 h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+                      <div class="h-full rounded-full ${isDone ? 'bg-emerald-500' : 'bg-[#E50914]'} transition-all duration-300" style="width: ${pct}%"></div>
+                    </div>
+                    <span class="text-[11px] font-mono text-zinc-300 shrink-0">${pct.toFixed(0)}%</span>
+                  </div>
+                  <div class="mt-1 flex items-center justify-between gap-2 text-[11px]">
+                    ${statusBadge}
+                    <span class="font-mono text-zinc-500">${formatBytes(d.downloadedBytes)} / ${formatBytes(d.totalBytes)}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 w-full sm:w-auto justify-end shrink-0 pt-1 sm:pt-0 border-t sm:border-t-0 border-white/5">
+                ${isDone && d.targetPath ? `
+                  <button onclick="fileAction('play_stremio', '${d.targetPath.replace(/'/g, "\\'")}')" class="flex-1 sm:flex-initial justify-center px-3.5 py-2 rounded-lg bg-white hover:bg-zinc-200 text-xs font-extrabold text-black flex items-center gap-1 shadow">▶ Lecture TV</button>
+                ` : ''}
+                ${isRunning ? `
+                  <button onclick="downloadAction('${d.id}', 'pause')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-semibold">⏸ Pause</button>
+                ` : ''}
+                ${isPaused || d.status === 'error' ? `
+                  <button onclick="downloadAction('${d.id}', 'resume')" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-semibold">▶ Reprendre</button>
+                ` : ''}
+                <button onclick="downloadAction('${d.id}', 'remove')" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-rose-500/20 text-zinc-400 hover:text-rose-300 text-xs" title="Supprimer">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const localContainer = document.getElementById('localFilesContainer');
+      const localList = document.getElementById('localFilesList');
+      if (files.length > 0) {
+        localContainer.classList.remove('hidden');
+        localList.innerHTML = files.map(f => {
+          const safePath = f.path.replace(/'/g, "\\'");
+          return `
+            <div class="rounded-xl bg-[#181818] border border-white/10 p-3 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-white truncate" title="${f.name}">🎬 ${f.name}</p>
+                <p class="text-[11px] font-mono text-emerald-400 mt-0.5">${formatBytes(f.sizeBytes)} · Prêt sur disque</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="fileAction('play_stremio', '${safePath}')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-200 text-black text-[11px] font-extrabold shadow">▶ TV</button>
+                <button onclick="if(confirm('Supprimer ce fichier du disque ?')) fileAction('delete', '${safePath}')" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-rose-500/20 text-[11px] text-zinc-400 hover:text-rose-300">🗑️</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        localContainer.classList.add('hidden');
+      }
+    }
+
+    function renderMediaGrid(items) {
+      const grid = document.getElementById('mediaGrid');
+      if (!items || items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-zinc-500 text-sm">Aucun titre trouvé.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map((item, idx) => {
+        const id = item.id || item._id || item.imdb_id;
+        const rawName = item.name || 'Sans titre';
+        const title = rawName.replace(/'/g, "\\'");
+        const mtype = item.type || 'movie';
+        const poster = item.poster || `https://images.metahub.space/poster/medium/${id}/img`;
+        const year = item.releaseInfo || '';
+        const lastVideoId = (item.state && item.state.video_id) ? item.state.video_id : id;
+
+        return `
+          <div class="netflix-card rounded-xl sm:rounded-2xl overflow-hidden flex flex-col group">
+            <!-- Poster Image with Netflix N badge & Tap-to-Open Streams -->
+            <div onclick="openStreamSelector('${id}', '${title}', '${poster}', '${mtype}')" class="cursor-pointer relative aspect-[2/3] bg-zinc-900 overflow-hidden">
+              <img src="${poster}" alt="${rawName}" loading="lazy" onerror="this.src='assets/icon.svg'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#181818] via-transparent to-black/40 opacity-90"></div>
+
+              <!-- Top Left Netflix Badge -->
+              <div class="absolute top-2 left-2 flex items-center gap-1">
+                <span class="w-5 h-5 rounded bg-[#E50914] text-white font-display text-sm flex items-center justify-center shadow">N</span>
+                <span class="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-black/75 backdrop-blur-md text-zinc-200 border border-white/10">
+                  ${mtype === 'series' ? 'SÉRIE' : 'FILM'}
+                </span>
+              </div>
+
+              ${year ? `<span class="absolute top-2 right-2 text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/75 text-zinc-300">${year}</span>` : ''}
+
+              <!-- Floating Play Button on Poster Corner -->
+              <button onclick="event.stopPropagation(); playOnTv('${id}', '${title}', '${mtype}', '${lastVideoId}')" title="Lancer sur la TV Samsung" class="absolute bottom-2 right-2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white hover:bg-zinc-200 active:scale-90 text-black shadow-xl flex items-center justify-center text-xs font-black transition">
+                ▶
+              </button>
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="p-2.5 sm:p-3 flex-1 flex flex-col justify-between gap-2 bg-[#181818]">
+              <div>
+                <h3 class="text-xs font-bold text-white line-clamp-1" title="${rawName}">${rawName}</h3>
+                <p class="text-[10px] text-emerald-400 font-medium mt-0.5">⚡ TorBox 4K / VF</p>
+              </div>
+
+              <div class="space-y-1.5">
+                <button onclick="playOnTv('${id}', '${title}', '${mtype}', '${lastVideoId}')" class="w-full py-2 px-2 rounded-lg bg-white hover:bg-zinc-200 active:scale-95 text-[11px] font-extrabold text-black flex items-center justify-center gap-1 shadow transition">
+                  <span>▶</span> Lecture TV
+                </button>
+                <div class="grid ${mtype === 'movie' ? 'grid-cols-2' : 'grid-cols-1'} gap-1.5">
+                  ${mtype === 'movie' ? `
+                    <button onclick="quickPreload('${id}', '${title}', '${poster}', 'movie')" class="py-1.5 px-2 rounded-lg bg-[#E50914] hover:bg-[#F40612] active:scale-95 text-[10px] font-bold text-white flex items-center justify-center gap-1 transition">
+                      <span>⚡</span> 1-Clic
+                    </button>
+                  ` : ''}
+                  <button onclick="openStreamSelector('${id}', '${title}', '${poster}', '${mtype}')" class="py-1.5 px-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-[10px] font-semibold text-zinc-200 border border-white/10 flex items-center justify-center gap-1 transition">
+                    <span>ⓘ</span> ${mtype === 'series' ? 'Épisodes' : 'Flux'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function playOnTv(imdbId, title, type = 'movie', videoId = '', streamUrl = '') {
+      showToast(`📺 Allumage TV Samsung + lancement de « ${title} »...`, '🍿');
+      remoteDismissedForSession = 0;
+      remoteManuallyOpened = true;
+      revealRemoteSpotlight(true);
+      const remoteBanner = document.getElementById('remoteNowPlayingBanner');
+      const remoteMovieEl = document.getElementById('remoteNowPlayingMovie');
+      if (remoteBanner && remoteMovieEl) {
+        remoteBanner.classList.remove('hidden');
+        remoteMovieEl.textContent = title;
+      }
+      try {
+        const res = await apiFetch('/api/play-on-tv', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ imdbId, title, type, videoId: videoId || imdbId, streamUrl })
+        });
+        if (res.ok) {
+          showToast(res.message || `📺 Télé allumée + « ${title} » lancé !`, '🍿');
+          refreshStatus(false);
+        } else {
+          showToast(res.error || 'Erreur lors du lancement sur la TV', '⚠️');
+        }
+      } catch (e) {
+        showToast('Impossible de joindre le Mac mini.', '⚠️');
+      }
+    }
+
+    async function closeStremioAndTurnOffTv() {
+      showToast('🛑 Fermeture de Stremio + 🌙 Extinction TV Samsung...', '🌙');
+      remoteManuallyOpened = false;
+      hideRemotePanel();
+      try {
+        const res = await apiFetch('/api/close-stremio-tv-off', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ closeStremio: true })
+        });
+        showToast(res.message || '🛑 Stremio fermé + 🌙 Télé Samsung éteinte !', '🌙');
+        setTimeout(() => refreshStatus(false), 800);
+      } catch (e) {
+        showToast('Impossible de joindre le Mac mini.', '⚠️');
+      }
+    }
+
+    async function turnOffTv() {
+      return closeStremioAndTurnOffTv();
+    }
+
+    async function switchTab(tab) {
+      currentTab = tab;
+      const inp = document.getElementById('searchInput');
+      if (inp) inp.value = '';
+      document.getElementById('btnClearSearch')?.classList.add('hidden');
+
+      const titles = {
+        library: 'Ma Liste Stremio',
+        movies: 'Films Populaires sur Stremio',
+        series: 'Séries TV Populaires'
+      };
+      const titleEl = document.getElementById('catalogSectionTitle');
+      if (titleEl) titleEl.textContent = titles[tab] || 'Catalogue';
+
+      ['library', 'movies', 'series'].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        if (!btn) return;
+        if (t === tab) {
+          btn.className = 'shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-[#E50914] text-white shadow-sm';
+        } else {
+          btn.className = 'shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-zinc-900 text-zinc-300 border border-white/15 hover:text-white';
+        }
+      });
+
+      if (tab === 'library') {
+        const lib = appState.library || [];
+        renderMediaGrid(lib);
+        if (lib.length > 0) updateHeroBillboard(lib[0]);
+      } else {
+        const mtype = tab === 'series' ? 'series' : 'movie';
+        document.getElementById('mediaGrid').innerHTML = `<div class="col-span-full text-center py-12 text-zinc-400 text-sm">Chargement du catalogue Netflix / Cinemeta...</div>`;
+        try {
+          const res = await fetch(`https://v3-cinemeta.strem.io/catalog/${mtype}/top.json`);
+          const data = await res.json();
+          const metas = (data.metas || []).slice(0, 24);
+          renderMediaGrid(metas);
+          if (metas.length > 0) updateHeroBillboard(metas[0]);
+        } catch (e) {
+          document.getElementById('mediaGrid').innerHTML = `<div class="col-span-full text-center py-12 text-rose-400 text-sm">Erreur chargement catalogue.</div>`;
+        }
+      }
+    }
+
+    async function triggerSearch() {
+      const q = document.getElementById('searchInput').value.trim();
+      if (!q) {
+        document.getElementById('btnClearSearch')?.classList.add('hidden');
+        return switchTab(currentTab);
+      }
+      document.getElementById('btnClearSearch')?.classList.remove('hidden');
+      const titleEl = document.getElementById('catalogSectionTitle');
+      if (titleEl) titleEl.textContent = `Résultats pour « ${q} »`;
+
+      document.getElementById('mediaGrid').innerHTML = `<div class="col-span-full text-center py-12 text-zinc-400 text-sm">Recherche de « ${q} »...</div>`;
+      document.getElementById('catalogSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try {
+        const [moviesRes, seriesRes] = await Promise.all([
+          fetch(`https://v3-cinemeta.strem.io/catalog/movie/top/search=${encodeURIComponent(q)}.json`).then(r => r.json()).catch(() => ({ metas: [] })),
+          fetch(`https://v3-cinemeta.strem.io/catalog/series/top/search=${encodeURIComponent(q)}.json`).then(r => r.json()).catch(() => ({ metas: [] }))
+        ]);
+        const combined = [...(moviesRes.metas || []).slice(0, 14), ...(seriesRes.metas || []).slice(0, 10)];
+        renderMediaGrid(combined);
+        if (combined.length > 0) updateHeroBillboard(combined[0]);
+      } catch (e) {
+        showToast('Erreur lors de la recherche', '⚠️');
+      }
+    }
+
+    async function quickPreload(imdbId, title, poster, type = 'movie') {
+      showToast(`Recherche du meilleur flux TorBox (VF/4K) pour "${title}"...`, '⚡');
+      try {
+        const res = await apiFetch('/api/preload', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ imdbId, title, poster, type })
+        });
+        if (!res.ok) {
+          showToast(res.error || 'Aucun flux trouvé', '⚠️');
+          return;
+        }
+        showToast(`Préchargement lancé : ${title} (${res.download.quality})`, '🚀');
+        refreshStatus();
+      } catch (e) {
+        showToast('Le démon local du Mac mini est hors-ligne.', '⚠️');
+      }
+    }
+
+    async function openStreamSelector(imdbId, title, poster, type = 'movie') {
+      activeModalItem = { imdbId, title, poster, type };
+      document.getElementById('modalPoster').src = poster || 'assets/icon.svg';
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalImdbId').textContent = imdbId;
+      document.getElementById('modalTypeBadge').textContent = type === 'series' ? 'SÉRIE TV' : 'FILM';
+      document.getElementById('streamModal').classList.remove('hidden');
+
+      const seriesBar = document.getElementById('seriesPickerBar');
+      if (type === 'series') {
+        seriesBar.classList.remove('hidden');
+        document.getElementById('modalStreamsList').innerHTML = `<div class="text-center py-10 text-xs text-zinc-400">Chargement des saisons et épisodes...</div>`;
+        try {
+          const metaRes = await fetch(`https://v3-cinemeta.strem.io/meta/series/${encodeURIComponent(imdbId)}.json`).then(r => r.json());
+          activeSeriesMeta = metaRes.meta || {};
+          const videos = (activeSeriesMeta.videos || []).filter(v => v.season && v.season > 0);
+          const seasons = [...new Set(videos.map(v => v.season))].sort((a, b) => a - b);
+          const seasonSel = document.getElementById('seasonSelect');
+          seasonSel.innerHTML = seasons.map(s => `<option value="${s}">Saison ${s}</option>`).join('');
+          onSeasonChange();
+        } catch (e) {
+          document.getElementById('modalStreamsList').innerHTML = `<div class="text-center py-10 text-xs text-rose-400">Impossible de charger les épisodes.</div>`;
+        }
+      } else {
+        seriesBar.classList.add('hidden');
+        await fetchAndRenderStreams('movie', imdbId, title);
+      }
+    }
+
+    function onSeasonChange() {
+      if (!activeSeriesMeta) return;
+      const season = parseInt(document.getElementById('seasonSelect').value, 10);
+      const episodes = (activeSeriesMeta.videos || [])
+        .filter(v => v.season === season)
+        .sort((a, b) => (a.episode || a.number || 0) - (b.episode || b.number || 0));
+      const epSel = document.getElementById('episodeSelect');
+      epSel.innerHTML = episodes.map(ep => {
+        const epNum = ep.episode || ep.number || 1;
+        const epId = ep.id || `${activeModalItem.imdbId}:${season}:${epNum}`;
+        return `<option value="${epId}">Ép. ${epNum} — ${ep.name || ep.title || ''}</option>`;
+      }).join('');
+      loadStreamsForSelectedEpisode();
+    }
+
+    async function loadStreamsForSelectedEpisode() {
+      const epId = document.getElementById('episodeSelect').value;
+      const epText = document.getElementById('episodeSelect').selectedOptions[0]?.textContent || '';
+      const fullTitle = `${activeModalItem.title} (${epText.split('—')[0].trim()})`;
+      await fetchAndRenderStreams('series', epId, fullTitle);
+    }
+
+    async function fetchAndRenderStreams(type, id, displayTitle) {
+      const container = document.getElementById('modalStreamsList');
+      container.innerHTML = `
+        <div class="text-center py-12 space-y-2.5">
+          <div class="inline-block w-7 h-7 border-2 border-[#E50914] border-t-transparent rounded-full animate-spin"></div>
+          <p class="text-xs text-zinc-400">Recherche des flux <strong class="text-white">StreamFusionReborn</strong> & <strong class="text-white">Lumio</strong> (TorBox)...</p>
+        </div>
+      `;
+      try {
+        const data = await apiFetch(`/api/streams?type=${encodeURIComponent(type)}&id=${encodeURIComponent(id)}`);
+        const streams = data.streams || [];
+        if (streams.length === 0) {
+          container.innerHTML = `<div class="text-center py-10 text-xs text-zinc-400">Aucun flux retourné par tes plugins pour ce titre.</div>`;
+          return;
+        }
+        window._currentModalStreams = streams;
+        window._currentModalDisplayTitle = displayTitle;
+        window._currentModalVideoId = id;
+        container.innerHTML = streams.map((s, idx) => {
+          const langBadges = (s.languages || []).map(l =>
+            `<span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30 text-[10px] font-mono">${l}</span>`
+          ).join('');
+          const tagBadges = (s.tags || []).map(t =>
+            `<span class="px-2 py-0.5 rounded bg-white/10 text-zinc-300 text-[10px] font-mono">${t}</span>`
+          ).join('');
+          const sizeStr = s.videoSize ? ` · ${formatBytes(s.videoSize)}` : '';
+
+          return `
+            <div class="rounded-xl bg-[#141414] hover:bg-zinc-900 border border-white/10 p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition">
+              <div class="space-y-1.5 min-w-0 w-full sm:w-auto flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${s.isCached ? `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-mono font-semibold">⚡ Instant TorBox</span>` : ''}
+                  <span class="px-2 py-0.5 rounded bg-[#E50914]/20 text-red-300 border border-[#E50914]/40 text-[10px] font-mono font-bold">${s.quality}</span>
+                  ${langBadges}
+                  ${tagBadges}
+                  <span class="text-[10px] font-mono text-zinc-400">${s.addon}${sizeStr}</span>
+                </div>
+                <p class="text-[11px] sm:text-xs text-zinc-300 font-mono line-clamp-2 break-all">${s.filename || s.description || s.name}</p>
+              </div>
+              <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto shrink-0">
+                <button onclick="playModalVideoOnTv(${idx})" class="justify-center px-3.5 py-2.5 sm:py-2 rounded-lg bg-white hover:bg-zinc-200 active:scale-95 text-xs font-extrabold text-black shadow flex items-center gap-1.5 transition">
+                  <span>▶</span> Lecture TV
+                </button>
+                <button onclick="startStreamPreload(${idx})" class="justify-center px-3.5 py-2.5 sm:py-2 rounded-lg bg-[#E50914] hover:bg-[#F40612] active:scale-95 text-xs font-bold text-white shadow flex items-center gap-1.5 transition">
+                  <span>📥</span> Précharger
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (e) {
+        container.innerHTML = `<div class="text-center py-10 text-xs text-rose-400">Erreur de communication avec le démon local du Mac mini.</div>`;
+      }
+    }
+
+    async function playModalVideoOnTv(idx) {
+      if (!activeModalItem) return;
+      const s = (typeof idx === 'number') ? window._currentModalStreams?.[idx] : null;
+      const vid = window._currentModalVideoId || activeModalItem.imdbId;
+      const title = window._currentModalDisplayTitle || activeModalItem.title;
+      closeStreamModal();
+      await playOnTv(activeModalItem.imdbId, title, activeModalItem.type, vid, s?.url || '');
+    }
+
+    async function startStreamPreload(idx) {
+      const allStreams = window._currentModalStreams || [];
+      const s = allStreams[idx];
+      if (!s || !activeModalItem) return;
+      const fallbacks = allStreams.filter((_, i) => i !== idx).slice(0, 6);
+      closeStreamModal();
+      showToast(`Démarrage du préchargement : ${window._currentModalDisplayTitle}`, '🚀');
+      await apiFetch('/api/preload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          imdbId: activeModalItem.imdbId,
+          videoId: window._currentModalVideoId || activeModalItem.imdbId,
+          title: window._currentModalDisplayTitle || activeModalItem.title,
+          poster: activeModalItem.poster,
+          type: activeModalItem.type,
+          addon: s.addon,
+          quality: s.quality,
+          languages: s.languages,
+          streamName: s.description || s.name,
+          streamUrl: s.url,
+          filename: s.filename,
+          videoSize: s.videoSize,
+          fallbackStreams: fallbacks
+        })
+      });
+      refreshStatus();
+    }
+
+    function closeStreamModal() {
+      document.getElementById('streamModal').classList.add('hidden');
+    }
+
+    async function downloadAction(id, action) {
+      await apiFetch('/api/download/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, action })
+      });
+      refreshStatus();
+    }
+
+    async function fileAction(action, path) {
+      if (action === 'play_stremio') {
+        remoteDismissedForSession = 0;
+        remoteManuallyOpened = true;
+        revealRemoteSpotlight(true);
+      }
+      const res = await apiFetch('/api/file/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, path })
+      });
+      if (action === 'delete') {
+        showToast('Fichier supprimé du disque');
+        refreshStatus();
+      } else if (action === 'play_stremio') {
+        showToast(res.message || '📺 Télé allumée + Ouverture du film dans Stremio Mac !', '🍿');
+        refreshStatus(false);
+      }
+    }
+
+    async function openPreloadFolder() {
+      try {
+        await apiFetch('/api/open-folder', { method: 'POST' });
+      } catch (e) {}
+    }
+
+    async function launchStremioApp() {
+      try {
+        const res = await apiFetch('/api/open-stremio', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+        showToast(res.message || '📺 Télé allumée + Stremio 5 lancé sur ton Mac mini !', '▶️');
+      } catch (e) {
+        window.location.href = 'stremio://';
+      }
+    }
+
+    // Initial load + live polling every 2s
+    refreshStatus();
+    setInterval(() => {
+      refreshStatus(false);
+    }, 2000);
+  </script>
+</body>
+</html>

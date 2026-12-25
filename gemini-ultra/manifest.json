@@ -1,0 +1,18 @@
+{
+  "name": "Agent Tracking • Gemini & Claude",
+  "short_name": "Agent Tracking",
+  "description": "Suivi en temps réel des tokens utilisés, du prix API estimé et des quotas Gemini & Claude.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090D16",
+  "theme_color": "#090D16",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

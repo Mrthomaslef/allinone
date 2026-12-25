@@ -1,0 +1,951 @@
+{
+  "checkedAt": "2026-12-25T05:29:55Z",
+  "liveEndpoint": "http://127.0.0.1:8787/api/quota",
+  "tunnelUrl": "https://built-image-continuing-luck.trycloudflare.com",
+  "subscription": {
+    "planName": "Google AI Ultra",
+    "tierId": "g1-ultra-lite-tier",
+    "tierDescription": "You can upgrade to a higher Google AI Ultra plan to receive the highest rate limits.",
+    "upgradedAt": "2026-12-20T01:30:04Z",
+    "harness": "Google AI Ultra • Antigravity",
+    "projectId": "aicode-consumers",
+    "status": "active"
+  },
+  "claudeSubscription": {
+    "active": true,
+    "planName": "Claude Max (5x)",
+    "orgId": "8c0eba00-3acb-469e-99cc-91e1b0154158",
+    "subscriptionType": "max",
+    "rateLimitTier": "default_claude_max_5x",
+    "billingType": "stripe_subscription",
+    "upgradedAt": null,
+    "harness": "Claude Max (5x) • Anthropic Claude Code"
+  },
+  "tokenSummary": {
+    "currencyRateEurPerUsd": 0.92,
+    "pricingNote": "Estimation Pay-As-You-Go API officielle (Gemini 4 Argon/Pro: $2/M in, $12/M out, $0.20/M cache • Claude Opus 5.5: $5/M in, $25/M out, $0.50/M cache)",
+    "gemini": {
+      "prompts": 754,
+      "steps": 11379,
+      "inputTokens": 91068735,
+      "outputTokens": 8390852,
+      "cachedTokens": 956846511,
+      "activeTokens": 99459587,
+      "totalTokensWithCache": 1056306098,
+      "apiCostUsd": 474.2,
+      "uncachedValueUsd": 2196.52,
+      "apiCostEur": 436.26,
+      "uncachedValueEur": 2020.8
+    },
+    "claude": {
+      "prompts": 2886,
+      "steps": 18492,
+      "inputTokens": 157826750,
+      "outputTokens": 14007768,
+      "cachedTokens": 3643574574,
+      "activeTokens": 171834518,
+      "totalTokensWithCache": 3815409092,
+      "apiCostUsd": 3135.25,
+      "uncachedValueUsd": 19303.3,
+      "apiCostEur": 2884.43,
+      "uncachedValueEur": 17759.04
+    },
+    "fiveHour": {
+      "prompts": 4,
+      "steps": 27,
+      "inputTokens": 283568,
+      "outputTokens": 25237,
+      "cachedTokens": 2421466,
+      "activeTokens": 308805,
+      "totalTokensWithCache": 2730271,
+      "apiCostUsd": 1.35,
+      "uncachedValueUsd": 5.71,
+      "apiCostEur": 1.24,
+      "uncachedValueEur": 5.25,
+      "sessionsCount": 3
+    },
+    "today": {
+      "prompts": 6,
+      "steps": 42,
+      "inputTokens": 721584,
+      "outputTokens": 39467,
+      "cachedTokens": 6011271,
+      "activeTokens": 761051,
+      "totalTokensWithCache": 6772322,
+      "apiCostUsd": 6.24,
+      "uncachedValueUsd": 26.21,
+      "apiCostEur": 5.74,
+      "uncachedValueEur": 24.11,
+      "sessionsCount": 3
+    },
+    "sevenDays": {
+      "prompts": 1487,
+      "steps": 15853,
+      "inputTokens": 87473236,
+      "outputTokens": 10359577,
+      "cachedTokens": 2148043924,
+      "activeTokens": 97832813,
+      "totalTokensWithCache": 2245876737,
+      "apiCostUsd": 1688.31,
+      "uncachedValueUsd": 10721.29,
+      "apiCostEur": 1553.25,
+      "uncachedValueEur": 9863.59,
+      "sessionsCount": 228
+    },
+    "thirtyDays": {
+      "prompts": 3640,
+      "steps": 47517,
+      "inputTokens": 248895485,
+      "outputTokens": 22398620,
+      "cachedTokens": 4600421085,
+      "activeTokens": 271294105,
+      "totalTokensWithCache": 4871715190,
+      "apiCostUsd": 3609.45,
+      "uncachedValueUsd": 21499.83,
+      "apiCostEur": 3320.69,
+      "uncachedValueEur": 19779.84,
+      "sessionsCount": 975,
+      "activeDays": 30
+    },
+    "allTime": {
+      "prompts": 6088,
+      "steps": 128701,
+      "inputTokens": 571850102,
+      "outputTokens": 55933171,
+      "cachedTokens": 10006612423,
+      "activeTokens": 627783273,
+      "totalTokensWithCache": 10634395696,
+      "apiCostUsd": 6182.09,
+      "uncachedValueUsd": 36569.51,
+      "apiCostEur": 5687.52,
+      "uncachedValueEur": 33643.95
+    },
+    "byModel": [
+      {
+        "id": "claude-opus",
+        "label": "Claude Opus 5.5",
+        "prompts": 2886,
+        "steps": 17888,
+        "inputTokens": 150719686,
+        "outputTokens": 13889501,
+        "cachedTokens": 3624621459,
+        "activeTokens": 164609187,
+        "totalTokensWithCache": 3789230646,
+        "apiCostUsd": 3101.5,
+        "uncachedValueUsd": 19223.94,
+        "apiCostEur": 2853.38,
+        "uncachedValueEur": 17686.02
+      },
+      {
+        "id": "gemini-pro",
+        "label": "Gemini 4 Argon / Pro",
+        "prompts": 754,
+        "steps": 11379,
+        "inputTokens": 91068735,
+        "outputTokens": 8390852,
+        "cachedTokens": 956846511,
+        "activeTokens": 99459587,
+        "totalTokensWithCache": 1056306098,
+        "apiCostUsd": 474.2,
+        "uncachedValueUsd": 2196.52,
+        "apiCostEur": 436.26,
+        "uncachedValueEur": 2020.8
+      },
+      {
+        "id": "claude-sonnet",
+        "label": "Claude Sonnet 5.5",
+        "prompts": 0,
+        "steps": 596,
+        "inputTokens": 6982694,
+        "outputTokens": 117413,
+        "cachedTokens": 18785048,
+        "activeTokens": 7100107,
+        "totalTokensWithCache": 25885155,
+        "apiCostUsd": 33.58,
+        "uncachedValueUsd": 79.06,
+        "apiCostEur": 30.89,
+        "uncachedValueEur": 72.74
+      },
+      {
+        "id": "claude-haiku",
+        "label": "Claude Haiku 5.5",
+        "prompts": 0,
+        "steps": 8,
+        "inputTokens": 124370,
+        "outputTokens": 854,
+        "cachedTokens": 168067,
+        "activeTokens": 125224,
+        "totalTokensWithCache": 293291,
+        "apiCostUsd": 0.18,
+        "uncachedValueUsd": 0.3,
+        "apiCostEur": 0.17,
+        "uncachedValueEur": 0.28
+      }
+    ]
+  },
+  "windows": {
+    "fiveHour": {
+      "id": "gemini-5h",
+      "remainingFraction": 0.9893836,
+      "remainingPercent": 98.94,
+      "usedPercent": 1.06,
+      "resetsAt": "2026-12-25T08:30:12Z",
+      "startedAt": "2026-12-25T03:30:12Z",
+      "durationMins": 300,
+      "remainingSeconds": 10816,
+      "elapsedPercent": 39.91,
+      "paceDeltaPercent": -38.85,
+      "burnRatePerHour": 0.53,
+      "disabled": false,
+      "description": "You have used some of your 5-hour limit, it will fully refresh in 3 hours.",
+      "promptsWindow": 4,
+      "stepsWindow": 27,
+      "tokensWindow": 308805,
+      "inputTokensWindow": 283568,
+      "outputTokensWindow": 25237,
+      "cachedTokensWindow": 2421466,
+      "totalTokensWithCacheWindow": 2730271,
+      "apiCostUsdWindow": 1.35,
+      "apiCostEurWindow": 1.24,
+      "uncachedValueUsdWindow": 5.71,
+      "promptsRolling": 6,
+      "stepsRolling": 42,
+      "tokensRolling": 761051,
+      "cachedTokensRolling": 6011271,
+      "totalTokensWithCacheRolling": 6772322,
+      "apiCostUsdRolling": 6.24,
+      "apiCostEurRolling": 5.74,
+      "uncachedValueUsdRolling": 26.21,
+      "sessionsCount": 3,
+      "estimatedCapacitySteps": 3500,
+      "hourlyBreakdown": [
+        {
+          "label": "01h",
+          "steps": 0,
+          "prompts": 0,
+          "tokens": 0,
+          "cachedTokens": 0,
+          "totalTokensWithCache": 0,
+          "apiCostUsd": 0.0
+        },
+        {
+          "label": "02h",
+          "steps": 4,
+          "prompts": 1,
+          "tokens": 115792,
+          "cachedTokens": 338397,
+          "totalTokensWithCache": 454189,
+          "apiCostUsd": 0.93
+        },
+        {
+          "label": "03h",
+          "steps": 11,
+          "prompts": 1,
+          "tokens": 336454,
+          "cachedTokens": 3251408,
+          "totalTokensWithCache": 3587862,
+          "apiCostUsd": 3.97
+        },
+        {
+          "label": "04h",
+          "steps": 27,
+          "prompts": 4,
+          "tokens": 308805,
+          "cachedTokens": 2421466,
+          "totalTokensWithCache": 2730271,
+          "apiCostUsd": 1.35
+        },
+        {
+          "label": "05h",
+          "steps": 0,
+          "prompts": 0,
+          "tokens": 0,
+          "cachedTokens": 0,
+          "totalTokensWithCache": 0,
+          "apiCostUsd": 0.0
+        },
+        {
+          "label": "06h",
+          "steps": 0,
+          "prompts": 0,
+          "tokens": 0,
+          "cachedTokens": 0,
+          "totalTokensWithCache": 0,
+          "apiCostUsd": 0.0
+        }
+      ]
+    },
+    "weekly": {
+      "id": "gemini-weekly",
+      "remainingFraction": 0.9973459,
+      "remainingPercent": 99.73,
+      "usedPercent": 0.27,
+      "resetsAt": "2026-12-27T01:30:04Z",
+      "startedAt": "2026-12-20T01:30:04Z",
+      "durationMins": 10080,
+      "remainingSeconds": 158408,
+      "elapsedPercent": 73.81,
+      "paceDeltaPercent": -73.54,
+      "burnRatePerHour": 0.0,
+      "disabled": false,
+      "description": "You have used some of your weekly limit, it will fully refresh in 1 day, 20 hours.",
+      "dailyBudgetRemainingPercent": 54.4,
+      "burnRatePerDay": 0.0,
+      "promptsWindow": 1312,
+      "stepsWindow": 11747,
+      "tokensWindow": 81544779,
+      "inputTokensWindow": 73263709,
+      "outputTokensWindow": 8281070,
+      "cachedTokensWindow": 1810996999,
+      "totalTokensWithCacheWindow": 1892541778,
+      "apiCostUsdWindow": 1442.26,
+      "apiCostEurWindow": 1326.88,
+      "uncachedValueUsdWindow": 9096.05,
+      "promptsRolling": 1487,
+      "stepsRolling": 15853,
+      "tokensRolling": 97832813,
+      "inputTokensRolling": 87473236,
+      "outputTokensRolling": 10359577,
+      "cachedTokensRolling": 2148043924,
+      "totalTokensWithCacheRolling": 2245876737,
+      "apiCostUsdRolling": 1688.31,
+      "apiCostEurRolling": 1553.25,
+      "uncachedValueUsdRolling": 10721.29,
+      "sessionsCount": 228,
+      "estimatedCapacitySteps": 10000,
+      "dailyBreakdown": [
+        {
+          "date": "2026-12-19",
+          "label": "Sam 19/12",
+          "shortLabel": "Sam",
+          "steps": 3179,
+          "prompts": 96,
+          "tokens": 10367676,
+          "cachedTokens": 270908358,
+          "totalTokensWithCache": 281276034,
+          "apiCostUsd": 182.81
+        },
+        {
+          "date": "2026-12-20",
+          "label": "Dim 20/12",
+          "shortLabel": "Dim",
+          "steps": 2264,
+          "prompts": 101,
+          "tokens": 9075476,
+          "cachedTokens": 144598935,
+          "totalTokensWithCache": 153674411,
+          "apiCostUsd": 115.51
+        },
+        {
+          "date": "2026-12-21",
+          "label": "Lun 21/12",
+          "shortLabel": "Lun",
+          "steps": 1990,
+          "prompts": 166,
+          "tokens": 12545856,
+          "cachedTokens": 232287690,
+          "totalTokensWithCache": 244833546,
+          "apiCostUsd": 178.76
+        },
+        {
+          "date": "2026-12-22",
+          "label": "Mar 22/12",
+          "shortLabel": "Mar",
+          "steps": 2132,
+          "prompts": 108,
+          "tokens": 25025954,
+          "cachedTokens": 180557798,
+          "totalTokensWithCache": 205583752,
+          "apiCostUsd": 243.63
+        },
+        {
+          "date": "2026-12-23",
+          "label": "Mer 23/12",
+          "shortLabel": "Mer",
+          "steps": 3412,
+          "prompts": 450,
+          "tokens": 20181889,
+          "cachedTokens": 672226106,
+          "totalTokensWithCache": 692407995,
+          "apiCostUsd": 486.09
+        },
+        {
+          "date": "2026-12-24",
+          "label": "Jeu 24/12",
+          "shortLabel": "Jeu",
+          "steps": 1907,
+          "prompts": 481,
+          "tokens": 13954553,
+          "cachedTokens": 575315199,
+          "totalTokensWithCache": 589269752,
+          "apiCostUsd": 412.56
+        },
+        {
+          "date": "2026-12-25",
+          "label": "Ven 25/12",
+          "shortLabel": "Ven",
+          "steps": 42,
+          "prompts": 6,
+          "tokens": 761051,
+          "cachedTokens": 6011271,
+          "totalTokensWithCache": 6772322,
+          "apiCostUsd": 6.25
+        }
+      ]
+    },
+    "monthly": {
+      "id": "gemini-monthly",
+      "durationMins": 43200,
+      "resetsAt": "2027-01-19T01:30:04Z",
+      "startedAt": "2026-12-20T01:30:04Z",
+      "remainingSeconds": 2145608,
+      "elapsedPercent": 17.22,
+      "usedPercent": 0.06,
+      "remainingPercent": 99.94,
+      "promptsCount": 1312,
+      "stepsCount": 11747,
+      "tokensCount": 81544779,
+      "promptsRolling30d": 3640,
+      "stepsRolling30d": 47517,
+      "tokensRolling30d": 271294105,
+      "inputTokensCount": 248895485,
+      "outputTokensCount": 22398620,
+      "cachedTokensCount": 4600421085,
+      "totalTokensWithCache30d": 4871715190,
+      "apiCostUsd30d": 3609.45,
+      "apiCostEur30d": 3320.69,
+      "uncachedValueUsd30d": 21499.83,
+      "uncachedValueEur30d": 19779.84,
+      "sessionsCount": 975,
+      "activeDays": 30,
+      "estimatedCapacitySteps": 42857,
+      "weeklyCyclesUsed": 0.0,
+      "weeklyCyclesTotal": 4.29,
+      "dailyBreakdown": [
+        {
+          "date": "2026-12-12",
+          "label": "Sam 12/12",
+          "shortLabel": "Sam",
+          "steps": 591,
+          "prompts": 38,
+          "tokens": 5644990,
+          "cachedTokens": 60462953,
+          "totalTokensWithCache": 66107943,
+          "apiCostUsd": 58.51
+        },
+        {
+          "date": "2026-12-13",
+          "label": "Dim 13/12",
+          "shortLabel": "Dim",
+          "steps": 524,
+          "prompts": 59,
+          "tokens": 5287272,
+          "cachedTokens": 29217152,
+          "totalTokensWithCache": 34504424,
+          "apiCostUsd": 38.52
+        },
+        {
+          "date": "2026-12-14",
+          "label": "Lun 14/12",
+          "shortLabel": "Lun",
+          "steps": 1448,
+          "prompts": 123,
+          "tokens": 9871688,
+          "cachedTokens": 121628291,
+          "totalTokensWithCache": 131499979,
+          "apiCostUsd": 104.31
+        },
+        {
+          "date": "2026-12-15",
+          "label": "Mar 15/12",
+          "shortLabel": "Mar",
+          "steps": 777,
+          "prompts": 58,
+          "tokens": 7017833,
+          "cachedTokens": 74320534,
+          "totalTokensWithCache": 81338367,
+          "apiCostUsd": 71.21
+        },
+        {
+          "date": "2026-12-16",
+          "label": "Mer 16/12",
+          "shortLabel": "Mer",
+          "steps": 920,
+          "prompts": 90,
+          "tokens": 6076453,
+          "cachedTokens": 58246943,
+          "totalTokensWithCache": 64323396,
+          "apiCostUsd": 56.66
+        },
+        {
+          "date": "2026-12-17",
+          "label": "Jeu 17/12",
+          "shortLabel": "Jeu",
+          "steps": 982,
+          "prompts": 63,
+          "tokens": 6984480,
+          "cachedTokens": 64367221,
+          "totalTokensWithCache": 71351701,
+          "apiCostUsd": 69.11
+        },
+        {
+          "date": "2026-12-18",
+          "label": "Ven 18/12",
+          "shortLabel": "Ven",
+          "steps": 986,
+          "prompts": 84,
+          "tokens": 7520027,
+          "cachedTokens": 81145411,
+          "totalTokensWithCache": 88665438,
+          "apiCostUsd": 79.09
+        },
+        {
+          "date": "2026-12-19",
+          "label": "Sam 19/12",
+          "shortLabel": "Sam",
+          "steps": 3179,
+          "prompts": 96,
+          "tokens": 10367676,
+          "cachedTokens": 270908358,
+          "totalTokensWithCache": 281276034,
+          "apiCostUsd": 182.81
+        },
+        {
+          "date": "2026-12-20",
+          "label": "Dim 20/12",
+          "shortLabel": "Dim",
+          "steps": 2264,
+          "prompts": 101,
+          "tokens": 9075476,
+          "cachedTokens": 144598935,
+          "totalTokensWithCache": 153674411,
+          "apiCostUsd": 115.51
+        },
+        {
+          "date": "2026-12-21",
+          "label": "Lun 21/12",
+          "shortLabel": "Lun",
+          "steps": 1990,
+          "prompts": 166,
+          "tokens": 12545856,
+          "cachedTokens": 232287690,
+          "totalTokensWithCache": 244833546,
+          "apiCostUsd": 178.76
+        },
+        {
+          "date": "2026-12-22",
+          "label": "Mar 22/12",
+          "shortLabel": "Mar",
+          "steps": 2132,
+          "prompts": 108,
+          "tokens": 25025954,
+          "cachedTokens": 180557798,
+          "totalTokensWithCache": 205583752,
+          "apiCostUsd": 243.63
+        },
+        {
+          "date": "2026-12-23",
+          "label": "Mer 23/12",
+          "shortLabel": "Mer",
+          "steps": 3412,
+          "prompts": 450,
+          "tokens": 20181889,
+          "cachedTokens": 672226106,
+          "totalTokensWithCache": 692407995,
+          "apiCostUsd": 486.09
+        },
+        {
+          "date": "2026-12-24",
+          "label": "Jeu 24/12",
+          "shortLabel": "Jeu",
+          "steps": 1907,
+          "prompts": 481,
+          "tokens": 13954553,
+          "cachedTokens": 575315199,
+          "totalTokensWithCache": 589269752,
+          "apiCostUsd": 412.56
+        },
+        {
+          "date": "2026-12-25",
+          "label": "Ven 25/12",
+          "shortLabel": "Ven",
+          "steps": 42,
+          "prompts": 6,
+          "tokens": 761051,
+          "cachedTokens": 6011271,
+          "totalTokensWithCache": 6772322,
+          "apiCostUsd": 6.25
+        }
+      ]
+    },
+    "thirdParty5h": {
+      "id": "3p-5h",
+      "remainingFraction": 1.0,
+      "remainingPercent": 100.0,
+      "usedPercent": 0.0,
+      "resetsAt": "2026-12-25T10:29:55Z",
+      "startedAt": "2026-12-25T05:29:55Z",
+      "durationMins": 300,
+      "remainingSeconds": 18000,
+      "elapsedPercent": 0.0,
+      "paceDeltaPercent": 0.0,
+      "burnRatePerHour": 0.0,
+      "disabled": true,
+      "description": "You have hit your weekly limit, the 5-hour limit does not currently apply. Your weekly limit will fully refresh in 3 days, 16 hours."
+    },
+    "thirdPartyWeekly": {
+      "id": "3p-weekly",
+      "remainingFraction": 0.0,
+      "remainingPercent": 0.0,
+      "usedPercent": 100.0,
+      "resetsAt": "2026-12-28T21:34:36Z",
+      "startedAt": "2026-12-21T21:34:36Z",
+      "durationMins": 10080,
+      "remainingSeconds": 317080,
+      "elapsedPercent": 47.57,
+      "paceDeltaPercent": 52.43,
+      "burnRatePerHour": 1.25,
+      "disabled": false,
+      "description": "You have hit your weekly limit, it refreshes in 3 days, 16 hours. If on a supported paid plan, you can use AI credits in the interim or upgrade to a higher tier."
+    },
+    "claudeFiveHour": {
+      "id": "claude-5h",
+      "durationMins": 300,
+      "usedPercent": 0.0,
+      "remainingPercent": 100.0,
+      "resetsAt": null,
+      "remainingSeconds": 18000,
+      "status": "idle"
+    },
+    "claudeWeekly": {
+      "id": "claude-weekly",
+      "durationMins": 10080,
+      "usedPercent": 0.0,
+      "remainingPercent": 100.0,
+      "resetsAt": null,
+      "remainingSeconds": 604800
+    }
+  },
+  "models": [
+    {
+      "id": "claude-opus-5-5",
+      "label": "Claude Opus 5.5",
+      "family": "claude-max",
+      "description": "Claude Max (5x) Direct • Raisonnement Low → Ultrathink + Fast Mode",
+      "remainingPercent": 100.0,
+      "usedPercent": 0.0,
+      "resetsAt": null
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "label": "Claude Sonnet 5.5",
+      "family": "claude-max",
+      "description": "Claude Max (5x) Direct • Raisonnement rapide & efficace",
+      "remainingPercent": 100.0,
+      "usedPercent": 0.0,
+      "resetsAt": null
+    },
+    {
+      "id": "claude-fable-5-1",
+      "label": "Claude Fable 5.1",
+      "family": "claude-max",
+      "description": "Claude Max (5x) Direct • Défis complexes & Ultracode",
+      "remainingPercent": 100.0,
+      "usedPercent": 0.0,
+      "resetsAt": null
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "label": "Claude Haiku 5.5",
+      "family": "claude-max",
+      "description": "Claude Max (5x) Direct • Réponses instantanées",
+      "remainingPercent": 100.0,
+      "usedPercent": 0.0,
+      "resetsAt": null
+    },
+    {
+      "id": "claude-opus-5-5-high",
+      "label": "Claude Opus 5.5 (High)",
+      "family": "3p",
+      "description": "Anthropic Vertex • Partagé 3P",
+      "remainingPercent": 100.0,
+      "usedPercent": 0.0,
+      "resetsAt": "2026-12-25T10:29:56Z"
+    },
+    {
+      "id": "claude-sonnet-5-5-high",
+      "label": "Claude Sonnet 5.5 (High)",
+      "family": "3p",
+      "description": "Anthropic Vertex • Partagé 3P",
+      "remainingPercent": 100.0,
+      "usedPercent": 0.0,
+      "resetsAt": "2026-12-25T10:29:56Z"
+    },
+    {
+      "id": "gemini-3-flash",
+      "label": "Gemini 3 Flash",
+      "family": "gemini",
+      "description": "Génération ultra-rapide",
+      "remainingPercent": 98.94,
+      "usedPercent": 1.06,
+      "resetsAt": "2026-12-25T08:30:12Z"
+    },
+    {
+      "id": "gemini-3.1-flash-image",
+      "label": "Gemini 3.1 Flash Image",
+      "family": "gemini",
+      "description": "Génération & édition d'images",
+      "remainingPercent": 98.94,
+      "usedPercent": 1.06,
+      "resetsAt": "2026-12-25T08:30:12Z"
+    }
+  ],
+  "ecosystem": {
+    "checkedAt": "2026-12-25T05:26:20Z",
+    "github": {
+      "username": "Mrthomaslef",
+      "profileUrl": "https://github.com/Mrthomaslef",
+      "plan": "GitHub Free (Pages + Actions)",
+      "totalRepos": 69,
+      "publicRepos": 59,
+      "privateRepos": 10,
+      "pagesActiveCount": 58,
+      "totalStorageMb": 2649.2,
+      "largestRepo": {
+        "name": "fractures-ia",
+        "sizeMb": 1195.7,
+        "limitMb": 1024,
+        "usedPercent": 116.8
+      },
+      "allinoneRepo": {
+        "name": "allinone",
+        "url": "https://github.com/Mrthomaslef/allinone",
+        "pagesUrl": "https://mrthomaslef.github.io/allinone/",
+        "sizeMb": 118.8,
+        "limitMb": 1024,
+        "usedPercent": 11.6,
+        "commitsCount": 1286,
+        "appsCount": 74,
+        "pushedAt": "2026-12-24T06:15:11Z"
+      },
+      "topRepos": [
+        {
+          "name": "fractures-ia",
+          "sizeMb": 1195.7,
+          "usedPercentOf1Gb": 116.8,
+          "hasPages": true,
+          "private": false,
+          "pushedAt": "2026-12-23T19:23:14Z",
+          "htmlUrl": "https://github.com/Mrthomaslef/fractures-ia"
+        },
+        {
+          "name": "biblioosteo",
+          "sizeMb": 345.5,
+          "usedPercentOf1Gb": 33.7,
+          "hasPages": true,
+          "private": false,
+          "pushedAt": "2026-12-25T03:34:36Z",
+          "htmlUrl": "https://github.com/Mrthomaslef/biblioosteo"
+        },
+        {
+          "name": "colistrack",
+          "sizeMb": 297.4,
+          "usedPercentOf1Gb": 29.0,
+          "hasPages": true,
+          "private": false,
+          "pushedAt": "2026-12-25T05:21:45Z",
+          "htmlUrl": "https://github.com/Mrthomaslef/colistrack"
+        },
+        {
+          "name": "allinone",
+          "sizeMb": 118.8,
+          "usedPercentOf1Gb": 11.6,
+          "hasPages": true,
+          "private": false,
+          "pushedAt": "2026-12-24T06:15:11Z",
+          "htmlUrl": "https://github.com/Mrthomaslef/allinone"
+        },
+        {
+          "name": "guide-interne-cochin-os",
+          "sizeMb": 110.3,
+          "usedPercentOf1Gb": 10.8,
+          "hasPages": true,
+          "private": false,
+          "pushedAt": "2026-12-23T04:21:34Z",
+          "htmlUrl": "https://github.com/Mrthomaslef/guide-interne-cochin-os"
+        },
+        {
+          "name": "photo-famille",
+          "sizeMb": 63.3,
+          "usedPercentOf1Gb": 6.2,
+          "hasPages": true,
+          "private": false,
+          "pushedAt": "2026-12-23T04:21:47Z",
+          "htmlUrl": "https://github.com/Mrthomaslef/photo-famille"
+        },
+        {
+          "name": "photo-famille-ancien-a-supprimer",
+          "sizeMb": 62.4,
+          "usedPercentOf1Gb": 6.1,
+          "hasPages": false,
+          "private": true,
+          "pushedAt": "2026-11-06T06:31:02Z",
+          "htmlUrl": "https://github.com/Mrthomaslef/photo-famille-ancien-a-supprimer"
+        },
+        {
+          "name": "infiltration-sous-echo",
+          "sizeMb": 60.9,
+          "usedPercentOf1Gb": 5.9,
+          "hasPages": true,
+          "private": false,
+          "pushedAt": "2026-12-20T02:32:50Z",
+          "htmlUrl": "https://github.com/Mrthomaslef/infiltration-sous-echo"
+        }
+      ],
+      "apiRateLimit": {
+        "limit": 5000,
+        "used": 12,
+        "remaining": 4988,
+        "usedPercent": 0.24,
+        "remainingPercent": 99.76,
+        "resetsAt": "2026-12-25T06:02:39Z"
+      },
+      "limits": {
+        "repoSizeSoftLimitMb": 1024,
+        "pagesBandwidthMonthlyGb": 100,
+        "pagesBuildsPerHour": 10,
+        "actionsMinutesMonthly": 2000
+      }
+    },
+    "supabase": {
+      "plan": "Supabase Free Tier (Max 2 projets actifs gratuits)",
+      "projects": [
+        {
+          "id": "tzceyyxeqhatdejnxwxs",
+          "name": "COCHIN·OS Archives & QUIZ Cochin MSK",
+          "url": "https://tzceyyxeqhatdejnxwxs.supabase.co",
+          "plan": "Supabase Free Tier",
+          "status": "online",
+          "statusLabel": "Opérationnel (HTTP 200 ✓)",
+          "apps": [
+            "QUIZ Cochin MSK (quizcotten.fr)",
+            "COCHIN·OS — Archives des Internes"
+          ],
+          "storageUsedMb": 20.88,
+          "storageLimitMb": 1024,
+          "storageUsedPercent": 2.04,
+          "archivesPdfCount": 2,
+          "quizQuestionsCount": 437,
+          "dbEstimatedMb": 4.8,
+          "dbLimitMb": 500,
+          "dbUsedPercent": 0.96,
+          "egressLimitGb": 5,
+          "maxFileSizeMb": 50,
+          "mauLimit": 50000
+        },
+        {
+          "id": "bfpyeoeggxhaiyvvltbm",
+          "name": "ColisTrack & QUIZ du 7TER",
+          "url": "https://bfpyeoeggxhaiyvvltbm.supabase.co",
+          "plan": "Supabase Free Tier",
+          "status": "online",
+          "statusLabel": "Opérationnel (HTTP 200 ✓)",
+          "violation": null,
+          "apps": [
+            "ColisTrack (Edge Function)",
+            "QUIZ du 7TER (Realtime)"
+          ],
+          "egressUsedPercent": 45.0,
+          "egressLimitGb": 5,
+          "dbLimitMb": 500,
+          "storageLimitMb": 1024
+        }
+      ],
+      "limits": {
+        "dbSizeMb": 500,
+        "storageSizeMb": 1024,
+        "egressMonthlyGb": 5,
+        "maxFileUploadMb": 50,
+        "mauMonthly": 50000,
+        "edgeFunctionInvocations": 500000
+      }
+    },
+    "vercel": {
+      "name": "Vercel Hobby (Gratuit)",
+      "project": "radio-thomas (QUIZ Cochin MSK)",
+      "prodUrl": "https://quizcotten.fr",
+      "vercelUrl": "https://radio-thomas-ten.vercel.app",
+      "status": "online",
+      "statusLabel": "En ligne (117 ms • Edge STALE)",
+      "latencyMs": 117,
+      "edgeCacheStatus": "STALE (s-maxage=300)",
+      "deploymentsCount": 39,
+      "lastDeployStatus": "success",
+      "lastDeployAt": "2026-12-25T02:33:45Z",
+      "limits": {
+        "bandwidthMonthlyGb": 100,
+        "functionsInvocationsMonthly": 100000,
+        "functionExecutionGbHours": 100,
+        "deploymentsPerDay": 100
+      },
+      "protections": [
+        "Cache CDN Edge (s-maxage=300, stale-while-revalidate=3600)",
+        "Rate-limit anti-boucle IP (max 6 req / 15s sur /api/questions)",
+        "Zéro polling setInterval côté client"
+      ]
+    },
+    "cloudflare": {
+      "name": "Cloudflare Quick Tunnels (trycloudflare.com)",
+      "plan": "Gratuit (Sans compte • Mac mini M4)",
+      "activeTunnelsCount": 5,
+      "totalTunnelsCount": 5,
+      "daemons": [
+        {
+          "id": "agent-tracking",
+          "name": "Agent Tracking API",
+          "port": 8787,
+          "online": true
+        },
+        {
+          "id": "cinepreload",
+          "name": "CinePreload (Stremio/TorBox)",
+          "port": 8790,
+          "online": true
+        },
+        {
+          "id": "drive-prive",
+          "name": "Mon Drive Privé (774 docs)",
+          "port": 8795,
+          "online": true
+        },
+        {
+          "id": "ayn-thor",
+          "name": "AYN Thor Studio ADB",
+          "port": 8798,
+          "online": true
+        },
+        {
+          "id": "m4-gaming",
+          "name": "M4 Gaming & Second Brain Voice",
+          "port": 8765,
+          "online": true
+        }
+      ],
+      "limits": {
+        "concurrentRequestsLimit": 200,
+        "bandwidthLimit": "Illimitée (0 €)",
+        "urlRotation": "Auto-sync GitHub à chaque redémarrage"
+      }
+    }
+  },
+  "favorites": {
+    "ids": [
+      "agenda-cochin",
+      "agenda-famille",
+      "biblioosteo",
+      "guide-interne-cochin-os",
+      "recherche-d-appartement"
+    ],
+    "updatedAt": 1794811442979
+  }
+}
