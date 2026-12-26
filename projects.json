@@ -8,7 +8,7 @@
     "logoUrl": "pokemon-play-it/assets/icon.svg?v=10",
     "prodUrl": "https://mrthomaslef.github.io/allinone/pokemon-play-it/",
     "githubUrl": "https://github.com/Mrthomaslef/allinone/tree/main/pokemon-play-it",
-    "pushedAt": "2026-12-26T05:30:05Z"
+    "pushedAt": "2026-12-26T07:08:37Z"
   },
   {
     "id": "uncensored",
@@ -19,7 +19,7 @@
     "logoUrl": "uncensored/assets/icon.svg?v=1",
     "prodUrl": "https://mrthomaslef.github.io/allinone/uncensored/",
     "githubUrl": "https://github.com/Mrthomaslef/allinone/tree/main/uncensored",
-    "pushedAt": "2026-12-26T05:30:05Z"
+    "pushedAt": "2026-12-26T07:08:37Z"
   },
   {
     "id": "doi-hub",
@@ -30,7 +30,7 @@
     "logoUrl": "doi-hub/assets/icon.svg?v=1",
     "prodUrl": "https://mrthomaslef.github.io/allinone/doi-hub/",
     "githubUrl": "https://github.com/Mrthomaslef/allinone/tree/main/doi-hub",
-    "pushedAt": "2026-12-26T05:30:05Z"
+    "pushedAt": "2026-12-26T07:08:37Z"
   },
   {
     "id": "masterclass-osteocool",
@@ -41,7 +41,7 @@
     "logoUrl": "masterclass-osteocool/assets/icon.svg?v=2",
     "prodUrl": "https://mrthomaslef.github.io/allinone/masterclass-osteocool/",
     "githubUrl": "https://github.com/Mrthomaslef/allinone/tree/main/masterclass-osteocool",
-    "pushedAt": "2026-12-26T05:30:05Z"
+    "pushedAt": "2026-12-26T07:08:37Z"
   },
   {
     "id": "webinaires",
@@ -52,7 +52,7 @@
     "logoUrl": "webinaires/assets/icon.svg?v=1",
     "prodUrl": "https://mrthomaslef.github.io/allinone/webinaires/",
     "githubUrl": "https://github.com/Mrthomaslef/allinone/tree/main/webinaires",
-    "pushedAt": "2026-12-26T05:30:05Z"
+    "pushedAt": "2026-12-26T07:08:37Z"
   },
   {
     "id": "gestion-anticoagulant",
@@ -63,7 +63,7 @@
     "logoUrl": "gestion-anticoagulant/assets/icon.svg",
     "prodUrl": "https://mrthomaslef.github.io/guide-interne-cochin-os/anticoagulants/",
     "githubUrl": "https://github.com/Mrthomaslef/guide-interne-cochin-os/tree/main/anticoagulants",
-    "pushedAt": "2026-12-26T05:30:05Z"
+    "pushedAt": "2026-12-26T07:08:37Z"
   },
   {
     "id": "recomp-check",
@@ -74,7 +74,7 @@
     "logoUrl": "assets/recomp-check-icon.svg?v=1",
     "prodUrl": "https://mrthomaslef.github.io/ayn-thor/recomp/",
     "githubUrl": "https://github.com/Mrthomaslef/ayn-thor/tree/main/recomp",
-    "pushedAt": "2026-12-26T05:30:05Z"
+    "pushedAt": "2026-12-26T07:08:37Z"
   },
   {
     "id": "film-et-serie",
@@ -85,18 +85,18 @@
     "logoUrl": "film-et-serie/assets/icon.svg?v=2",
     "prodUrl": "https://mrthomaslef.github.io/allinone/film-et-serie/",
     "githubUrl": "https://github.com/Mrthomaslef/allinone/tree/main/film-et-serie",
-    "pushedAt": "2026-12-26T05:30:05Z"
+    "pushedAt": "2026-12-26T07:08:37Z"
   },
   {
     "id": "babyphone",
     "title": "BabyPhone — AYN Thor ↔ iPhone",
-    "subtitle": "Babyphone pour Émile : l'AYN Thor écoute la chambre, l'iPhone (Thomas & Marie) entend en direct · alerte pleurs, parler à bébé, veilleuse, mode nuit écran noir · Wi-Fi ou 4G",
+    "subtitle": "Babyphone : l'AYN Thor écoute la chambre, l'iPhone entend en direct · alerte pleurs, parler à bébé, veilleuse, mode nuit écran noir · Wi-Fi ou 4G",
     "category": "games-family",
     "emoji": "👶",
     "logoUrl": "assets/babyphone-icon.svg?v=1",
     "prodUrl": "https://mrthomaslef.github.io/ayn-thor/babyphone/",
     "githubUrl": "https://github.com/Mrthomaslef/ayn-thor/tree/main/babyphone",
-    "pushedAt": "2026-12-26T05:30:05Z"
+    "pushedAt": "2026-12-26T07:08:37Z"
   },
   {
     "id": "torrent",
@@ -107,7 +107,7 @@
     "logoUrl": "torrent/assets/icon.svg?v=1",
     "prodUrl": "https://mrthomaslef.github.io/allinone/torrent/",
     "githubUrl": "https://github.com/Mrthomaslef/allinone/tree/main/torrent",
-    "pushedAt": "2026-12-26T05:30:05Z"
+    "pushedAt": "2026-12-26T07:08:37Z"
   },
   {
     "id": "miniprive",
@@ -118,18 +118,18 @@
     "logoUrl": "miniprive/assets/icon.svg?v=1",
     "prodUrl": "https://mrthomaslef.github.io/allinone/miniprive/",
     "githubUrl": "https://github.com/Mrthomaslef/allinone/tree/main/miniprive",
-    "pushedAt": "2026-12-26T05:30:05Z"
+    "pushedAt": "2026-12-26T07:08:37Z"
   },
   {
     "id": "patrimoine-os",
     "title": "PatrimoineOS — Banque, Crypto & Pokémon",
-    "subtitle": "Suivi Capital Net EUR : Crédit Mutuel, Ledger BTC, MetaMask Aave V3 & Collectr (accès sécurisé)",
+    "subtitle": "Suivi du patrimoine (accès protégé)",
     "category": "daily-tools",
     "emoji": "💎",
     "logoUrl": "patrimoine-os/icon.svg",
     "prodUrl": "https://mrthomaslef.github.io/allinone/patrimoine-os/",
     "githubUrl": "https://github.com/Mrthomaslef/allinone/tree/main/patrimoine-os",
-    "pushedAt": "2026-12-26T05:30:05Z"
+    "pushedAt": "2026-12-26T07:08:37Z"
   },
   {
     "id": "gemini-ultra",
@@ -140,7 +140,7 @@
     "logoUrl": "gemini-ultra/assets/icon.svg",
     "prodUrl": "https://mrthomaslef.github.io/allinone/gemini-ultra/",
     "githubUrl": "https://github.com/Mrthomaslef/allinone/tree/main/gemini-ultra",
-    "pushedAt": "2026-12-26T05:30:05Z"
+    "pushedAt": "2026-12-26T07:08:37Z"
   },
   {
     "id": "second-brain-voice",
@@ -151,7 +151,7 @@
     "logoUrl": "second-brain-voice/icon.svg",
     "prodUrl": "https://mrthomaslef.github.io/allinone/second-brain-voice/",
     "githubUrl": "https://github.com/Mrthomaslef/allinone/tree/main/second-brain-voice",
-    "pushedAt": "2026-12-26T05:30:05Z"
+    "pushedAt": "2026-12-26T07:08:37Z"
   },
   {
     "id": "stats-youtube",
@@ -162,7 +162,7 @@
     "logoUrl": "stats-youtube/icon.svg",
     "prodUrl": "https://mrthomaslef.github.io/allinone/stats-youtube/",
     "githubUrl": "https://github.com/Mrthomaslef/allinone/tree/main/stats-youtube",
-    "pushedAt": "2026-12-26T05:30:05Z"
+    "pushedAt": "2026-12-26T07:08:37Z"
   },
   {
     "id": "mon-drive-tunnel",
@@ -173,7 +173,128 @@
     "logoUrl": "assets/drive-icon.svg",
     "prodUrl": "https://mrthomaslef.github.io/assurance/drive.html",
     "githubUrl": "https://github.com/Mrthomaslef/annuaire-prive",
-    "pushedAt": "2026-12-26T05:30:05Z"
+    "pushedAt": "2026-12-26T07:08:37Z"
+  },
+  {
+    "id": "colistrack",
+    "title": "ColisTrack",
+    "subtitle": "Suivi de livraisons & colis en temps réel (PWA privée)",
+    "category": "daily-tools",
+    "emoji": "📦",
+    "logoUrl": "https://mrthomaslef.github.io/colistrack/icon.svg",
+    "prodUrl": "https://mrthomaslef.github.io/colistrack/",
+    "githubUrl": "https://github.com/Mrthomaslef/colistrack",
+    "pushedAt": "2026-12-26T07:08:37Z"
+  },
+  {
+    "id": "agenda-famille",
+    "title": "Agenda Famille",
+    "subtitle": "Planning partagé, gardes & indisponibilités à la maison",
+    "category": "daily-tools",
+    "emoji": "🏡",
+    "logoUrl": "https://mrthomaslef.github.io/agenda-famille/icon.svg",
+    "prodUrl": "https://mrthomaslef.github.io/agenda-famille/",
+    "githubUrl": "https://github.com/Mrthomaslef/agenda-famille",
+    "pushedAt": "2026-12-26T07:08:30Z"
+  },
+  {
+    "id": "achats-recurrents",
+    "title": "Achats récurrents Amazon",
+    "subtitle": "Achats récurrents commandés automatiquement — décocher pour annuler",
+    "category": "daily-tools",
+    "emoji": "🛒",
+    "logoUrl": "https://mrthomaslef.github.io/achats-recurrents/assets/icon.svg",
+    "prodUrl": "https://mrthomaslef.github.io/achats-recurrents/",
+    "githubUrl": "https://github.com/Mrthomaslef/achats-recurrents",
+    "pushedAt": "2026-12-26T07:07:47Z"
+  },
+  {
+    "id": "assistante-maternelle",
+    "title": "AssMat — Paie & Pajemploi",
+    "subtitle": "Calculateur de salaire, présence, congés & fiche de paie",
+    "category": "daily-tools",
+    "emoji": "👶",
+    "logoUrl": "https://mrthomaslef.github.io/assistante-maternelle/apple-touch-icon.png",
+    "prodUrl": "https://mrthomaslef.github.io/assistante-maternelle/",
+    "githubUrl": "https://github.com/Mrthomaslef/assistante-maternelle",
+    "pushedAt": "2026-12-26T07:07:44Z"
+  },
+  {
+    "id": "guide-interne-cochin-os",
+    "title": "COCHIN·OS — Guide Internes",
+    "subtitle": "Portail des Internes Radio B : Planning, Annuaire, Biblio du vendredi (sélection Pr Feydy), BiblioOstéo, Quiz Cours & Anatomie, Infiltrations, Anticoagulants, Archives, Cas pédagogiques",
+    "category": "medical-imaging",
+    "emoji": "🦴",
+    "logoUrl": "https://mrthomaslef.github.io/guide-interne-cochin-os/assets/icon.svg?v=5",
+    "prodUrl": "https://mrthomaslef.github.io/guide-interne-cochin-os/",
+    "githubUrl": "https://github.com/Mrthomaslef/guide-interne-cochin-os",
+    "pushedAt": "2026-12-26T07:06:31Z"
+  },
+  {
+    "id": "restaurant",
+    "title": "Resto & Ciné",
+    "subtitle": "Restaurants, cinéma et réservation (accès protégé)",
+    "category": "daily-tools",
+    "emoji": "🍷",
+    "logoUrl": "https://mrthomaslef.github.io/restaurant/assets/icon.svg",
+    "prodUrl": "https://mrthomaslef.github.io/restaurant/",
+    "githubUrl": "https://github.com/Mrthomaslef/restaurant",
+    "pushedAt": "2026-12-26T07:04:44Z"
+  },
+  {
+    "id": "voyages-voyages",
+    "title": "Voyages • Voyages — Hub & Cartes",
+    "subtitle": "Cartes de réduction, voyages et billets (accès protégé)",
+    "category": "daily-tools",
+    "emoji": "✈️",
+    "logoUrl": "https://mrthomaslef.github.io/voyages-voyages/assets/icon.svg",
+    "prodUrl": "https://mrthomaslef.github.io/voyages-voyages/",
+    "githubUrl": "https://github.com/Mrthomaslef/voyages-voyages",
+    "pushedAt": "2026-12-26T07:01:25Z"
+  },
+  {
+    "id": "ayn-thor",
+    "title": "Rom et Émulation — Switch & 20 Consoles",
+    "subtitle": "55 791 ROMs (Switch + 20 Consoles : 3DS, NDS, GC, Wii, Wii U, PS2, PS1, PSP, GBA, N64, SNES, Xbox 360…) · Auto-Install Mac M4 & AYN Thor",
+    "category": "games-family",
+    "emoji": "🎮",
+    "logoUrl": "assets/ayn-thor-icon.svg?v=3",
+    "prodUrl": "https://mrthomaslef.github.io/ayn-thor/?v=13",
+    "githubUrl": "https://github.com/Mrthomaslef/ayn-thor",
+    "pushedAt": "2026-12-26T06:56:25Z"
+  },
+  {
+    "id": "forestia-mobile",
+    "title": "Forestia (1998) — Moteur ScummVM Director (Mac)",
+    "subtitle": "CD-ROM français original Daddy Oak / LaserMedia exécuté par le vrai moteur ScummVM Director 6.0 WebAssembly hébergé sur le Mac (Wi-Fi 8791 + Tunnel HTTPS, sauvegardes synchronisées)",
+    "category": "games-family",
+    "emoji": "🌲",
+    "logoUrl": "assets/forestia-icon.svg",
+    "prodUrl": "https://mrthomaslef.github.io/forestia-mobile/",
+    "githubUrl": "https://github.com/Mrthomaslef/forestia-mobile",
+    "pushedAt": "2026-12-26T06:56:13Z"
+  },
+  {
+    "id": "assurance",
+    "title": "AssurImpôts & Contrats",
+    "subtitle": "Coffre chiffré : assurances, impôts & contrats — accès par phrase de passe",
+    "category": "daily-tools",
+    "emoji": "🛡️",
+    "logoUrl": "assets/assurance-icon.svg?v=2",
+    "prodUrl": "https://mrthomaslef.github.io/assurance/",
+    "githubUrl": "https://github.com/Mrthomaslef/assurance",
+    "pushedAt": "2026-12-26T06:56:05Z"
+  },
+  {
+    "id": "mapp-store",
+    "title": "Mapp Store 💖 • Le Store d'Apps de Marie",
+    "subtitle": "Mapp Store • Le Store d'Apps de Marie (Pédiatrie, Famille & Jeux)",
+    "category": "games-family",
+    "emoji": "🎮",
+    "logoUrl": "https://mrthomaslef.github.io/mapp-store/apple-touch-icon.png?v=mapp1",
+    "prodUrl": "https://mrthomaslef.github.io/mapp-store/",
+    "githubUrl": "https://github.com/Mrthomaslef/mapp-store",
+    "pushedAt": "2026-12-26T05:30:37Z"
   },
   {
     "id": "cockpit-cochin",
@@ -185,17 +306,6 @@
     "prodUrl": "https://mrthomaslef.github.io/cockpit-cochin/",
     "githubUrl": "https://github.com/Mrthomaslef/cockpit-cochin",
     "pushedAt": "2026-12-26T05:30:05Z"
-  },
-  {
-    "id": "colistrack",
-    "title": "ColisTrack",
-    "subtitle": "Suivi de livraisons & colis en temps réel (PWA privée)",
-    "category": "daily-tools",
-    "emoji": "📦",
-    "logoUrl": "https://mrthomaslef.github.io/colistrack/icon.svg",
-    "prodUrl": "https://mrthomaslef.github.io/colistrack/",
-    "githubUrl": "https://github.com/Mrthomaslef/colistrack",
-    "pushedAt": "2026-12-26T05:27:16Z"
   },
   {
     "id": "biblioosteo",
@@ -244,35 +354,13 @@
   {
     "id": "recherche-d-appartement",
     "title": "Appart côté Bois — Recherche de location",
-    "subtitle": "Annonces SeLoger/Logic-Immo, Bien'ici & PAP collectées 2×/jour · Paris 12e côté bois, Saint-Mandé, Vincennes côté château, Charenton · Carte datée, galerie de toutes les photos & candidature médecin en 1 bouton",
+    "subtitle": "Annonces de location collectées 2×/jour · Carte datée, galerie de photos, favoris & candidature en 1 bouton",
     "category": "daily-tools",
     "emoji": "🏡",
     "logoUrl": "assets/recherche-d-appartement-icon.svg?v=1",
     "prodUrl": "https://mrthomaslef.github.io/recherche-d-appartement/?v=4",
     "githubUrl": "https://github.com/Mrthomaslef/recherche-d-appartement",
     "pushedAt": "2026-12-26T01:30:51Z"
-  },
-  {
-    "id": "assistante-maternelle",
-    "title": "AssMat — Paie & Pajemploi",
-    "subtitle": "Calculateur de salaire, présence, congés & fiche de paie",
-    "category": "daily-tools",
-    "emoji": "👶",
-    "logoUrl": "https://mrthomaslef.github.io/assistante-maternelle/apple-touch-icon.png",
-    "prodUrl": "https://mrthomaslef.github.io/assistante-maternelle/",
-    "githubUrl": "https://github.com/Mrthomaslef/assistante-maternelle",
-    "pushedAt": "2026-12-25T19:19:36Z"
-  },
-  {
-    "id": "achats-recurrents",
-    "title": "Achats récurrents Amazon",
-    "subtitle": "Couches, lait, Kérastase… commandés automatiquement (compte Marie) — décocher pour annuler",
-    "category": "daily-tools",
-    "emoji": "🛒",
-    "logoUrl": "https://mrthomaslef.github.io/achats-recurrents/assets/icon.svg",
-    "prodUrl": "https://mrthomaslef.github.io/achats-recurrents/",
-    "githubUrl": "https://github.com/Mrthomaslef/achats-recurrents",
-    "pushedAt": "2026-12-25T09:12:26Z"
   },
   {
     "id": "agenda-cochin",
@@ -286,28 +374,6 @@
     "pushedAt": "2026-12-25T08:07:13Z"
   },
   {
-    "id": "ayn-thor",
-    "title": "Rom et Émulation — Switch & 20 Consoles",
-    "subtitle": "55 791 ROMs (Switch + 20 Consoles : 3DS, NDS, GC, Wii, Wii U, PS2, PS1, PSP, GBA, N64, SNES, Xbox 360…) · Auto-Install Mac M4 & AYN Thor",
-    "category": "games-family",
-    "emoji": "🎮",
-    "logoUrl": "assets/ayn-thor-icon.svg?v=3",
-    "prodUrl": "https://mrthomaslef.github.io/ayn-thor/?v=13",
-    "githubUrl": "https://github.com/Mrthomaslef/ayn-thor",
-    "pushedAt": "2026-12-25T05:32:16Z"
-  },
-  {
-    "id": "mapp-store",
-    "title": "Mapp Store 💖 • Le Store d'Apps de Marie",
-    "subtitle": "Mapp Store • Le Store d'Apps de Marie (Pédiatrie, Famille & Jeux)",
-    "category": "games-family",
-    "emoji": "🎮",
-    "logoUrl": "https://mrthomaslef.github.io/mapp-store/apple-touch-icon.png?v=mapp1",
-    "prodUrl": "https://mrthomaslef.github.io/mapp-store/",
-    "githubUrl": "https://github.com/Mrthomaslef/mapp-store",
-    "pushedAt": "2026-12-25T05:30:31Z"
-  },
-  {
     "id": "radio-thomas",
     "title": "QUIZ Cochin MSK",
     "subtitle": "Quiz MSK · accueil parcours semestre Cochin–HEGP",
@@ -319,28 +385,6 @@
     "pushedAt": "2026-12-25T02:33:43Z"
   },
   {
-    "id": "voyages-voyages",
-    "title": "Voyages • Voyages — Hub & Cartes",
-    "subtitle": "Cartes Avantage SNCF & Air France Week-End+, Vacances (Valloire, Corse) & Guichet Express",
-    "category": "daily-tools",
-    "emoji": "✈️",
-    "logoUrl": "https://mrthomaslef.github.io/voyages-voyages/assets/icon.svg",
-    "prodUrl": "https://mrthomaslef.github.io/voyages-voyages/",
-    "githubUrl": "https://github.com/Mrthomaslef/voyages-voyages",
-    "pushedAt": "2026-12-25T02:33:42Z"
-  },
-  {
-    "id": "assurance",
-    "title": "AssurImpôts & Contrats",
-    "subtitle": "Coffre chiffré : assurances, impôts & contrats — accès par phrase de passe",
-    "category": "daily-tools",
-    "emoji": "🛡️",
-    "logoUrl": "assets/assurance-icon.svg?v=2",
-    "prodUrl": "https://mrthomaslef.github.io/assurance/",
-    "githubUrl": "https://github.com/Mrthomaslef/assurance",
-    "pushedAt": "2026-12-24T06:15:05Z"
-  },
-  {
     "id": "m4-gaming",
     "title": "M4 Gaming",
     "subtitle": "82 Jeux avec Icônes • Allume la Télé & Lance sur Mac mini M4",
@@ -350,28 +394,6 @@
     "prodUrl": "https://mrthomaslef.github.io/m4-gaming/",
     "githubUrl": "https://github.com/Mrthomaslef/m4-gaming",
     "pushedAt": "2026-12-24T06:15:04Z"
-  },
-  {
-    "id": "forestia-mobile",
-    "title": "Forestia (1998) — Moteur ScummVM Director (Mac)",
-    "subtitle": "CD-ROM français original Daddy Oak / LaserMedia exécuté par le vrai moteur ScummVM Director 6.0 WebAssembly hébergé sur le Mac (Wi-Fi 8791 + Tunnel HTTPS, sauvegardes synchronisées)",
-    "category": "games-family",
-    "emoji": "🌲",
-    "logoUrl": "assets/forestia-icon.svg",
-    "prodUrl": "https://mrthomaslef.github.io/forestia-mobile/",
-    "githubUrl": "https://github.com/Mrthomaslef/forestia-mobile",
-    "pushedAt": "2026-12-24T06:15:02Z"
-  },
-  {
-    "id": "agenda-famille",
-    "title": "Agenda Famille — Marie & Thomas",
-    "subtitle": "Planning partagé, gardes & indisponibilités à la maison",
-    "category": "daily-tools",
-    "emoji": "🏡",
-    "logoUrl": "https://mrthomaslef.github.io/agenda-famille/icon.svg",
-    "prodUrl": "https://mrthomaslef.github.io/agenda-famille/",
-    "githubUrl": "https://github.com/Mrthomaslef/agenda-famille",
-    "pushedAt": "2026-12-23T21:23:26Z"
   },
   {
     "id": "fractures-ia",
@@ -462,17 +484,6 @@
     "pushedAt": "2026-12-23T04:22:01Z"
   },
   {
-    "id": "restaurant",
-    "title": "Resto en Amoureux — Marie & Thomas",
-    "subtitle": "Créneaux libres M&T + Émile chez les grands-parents & Réservation auto",
-    "category": "daily-tools",
-    "emoji": "🍷",
-    "logoUrl": "https://mrthomaslef.github.io/restaurant/assets/icon.svg",
-    "prodUrl": "https://mrthomaslef.github.io/restaurant/",
-    "githubUrl": "https://github.com/Mrthomaslef/restaurant",
-    "pushedAt": "2026-12-23T04:21:54Z"
-  },
-  {
     "id": "quiz-pokemon",
     "title": "PokéQuiz — Attrape-les tous !",
     "subtitle": "Quiz interactif pour apprendre les noms des Pokémon (Générations 1 à 3)",
@@ -485,8 +496,8 @@
   },
   {
     "id": "photo-famille",
-    "title": "Album Famille Fontenay — WhatsApp",
-    "subtitle": "1 432 photos de famille classées par thème (Émile, Étretat/Yport/Corse, Ski, Fêtes & Messages)",
+    "title": "Album Famille",
+    "subtitle": "Photos de famille classées par thème (accès protégé)",
     "category": "daily-tools",
     "emoji": "📸",
     "logoUrl": "https://mrthomaslef.github.io/photo-famille/apple-touch-icon.png",
@@ -537,17 +548,6 @@
     "prodUrl": "https://mrthomaslef.github.io/microbio/",
     "githubUrl": "https://github.com/Mrthomaslef/microbio",
     "pushedAt": "2026-12-23T04:21:38Z"
-  },
-  {
-    "id": "guide-interne-cochin-os",
-    "title": "COCHIN·OS — Guide Internes",
-    "subtitle": "Portail des Internes Radio B : Planning, Annuaire, Biblio du vendredi (sélection Pr Feydy), BiblioOstéo, Quiz Cours & Anatomie, Infiltrations, Anticoagulants, Archives, Cas pédagogiques",
-    "category": "medical-imaging",
-    "emoji": "🦴",
-    "logoUrl": "https://mrthomaslef.github.io/guide-interne-cochin-os/assets/icon.svg?v=5",
-    "prodUrl": "https://mrthomaslef.github.io/guide-interne-cochin-os/",
-    "githubUrl": "https://github.com/Mrthomaslef/guide-interne-cochin-os",
-    "pushedAt": "2026-12-23T04:21:34Z"
   },
   {
     "id": "biblio-marie",

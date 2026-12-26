@@ -42,7 +42,7 @@
     function lire() { try { return localStorage.getItem(K); } catch (_) { return null; } }
     function ouvre(k, a) { return S.importKey("raw", k, "AES-GCM", false, ["decrypt"]).then(function (c) { return S.decrypt({ name: "AES-GCM", iv: a.slice(0, 12) }, c, a.slice(12)); }); }
     function page(k) {
-      return fetch("procedure.chiffre.bin?v=077abfc9537c").then(function (r) { if (!r.ok) throw new Error("reseau"); return r.arrayBuffer(); }, function () { throw new Error("reseau"); })
+      return fetch("procedure.chiffre.bin?v=90e6dbfafaf2").then(function (r) { if (!r.ok) throw new Error("reseau"); return r.arrayBuffer(); }, function () { throw new Error("reseau"); })
         .then(function (a) { return ouvre(k, new Uint8Array(a)); })
         .then(function (z) { return new Response(new Response(z).body.pipeThrough(new DecompressionStream("gzip"))).text(); });
     }
